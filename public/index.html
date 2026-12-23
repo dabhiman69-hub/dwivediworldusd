@@ -533,7 +533,11 @@
     }
 
     body.pc-mode .health-wrap {
-      display: none;
+      display: block;
+      width: 66px;
+    }
+    body.on-foot .health-wrap {
+      display: none !important;
     }
 
     body.pc-mode .zone-pill {
@@ -670,6 +674,480 @@
     #mp-server-input:focus, #player-name-input:focus {
       border-color: #facc15;
     }
+
+    /* === FREE FIRE STYLE COMBAT, WEAPONS, 200 HP & MEDKIT HUD === */
+    #btn-weapon-menu {
+      border-color: rgba(250, 204, 21, 0.65);
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.96));
+      color: #fde047;
+    }
+
+    #btn-weapon-menu.armed {
+      border-color: #fb923c;
+      background: linear-gradient(135deg, rgba(194, 65, 12, 0.92), rgba(154, 52, 18, 0.95));
+      color: #ffffff;
+    }
+
+    #weapon-picker-panel {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 65;
+      width: 248px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 16px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+      pointer-events: auto;
+    }
+
+    #weapon-picker-panel.open {
+      display: flex;
+    }
+
+    .wp-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fde047;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 4px 4px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .wp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .wp-item:hover {
+      border-color: #facc15;
+      background: rgba(51, 65, 85, 0.92);
+    }
+
+    .wp-item.active {
+      border-color: #fb923c;
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.38), rgba(185, 28, 28, 0.42));
+      box-shadow: 0 0 12px rgba(251, 146, 60, 0.35);
+    }
+
+    .wp-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wp-ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .wp-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .wp-sub {
+      font-size: 9.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .wp-key {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #fde047;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Right-side Fire & Scope Controls (Visible when armed on PC & Mobile!) */
+    #combat-right-controls {
+      position: fixed;
+      right: 22px;
+      bottom: 132px;
+      z-index: 48;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    #combat-right-controls.show {
+      display: flex;
+    }
+
+    body.mobile-mode #combat-right-controls {
+      right: max(18px, env(safe-area-inset-right));
+      bottom: 118px;
+    }
+
+    body.mobile-mode:not(.on-foot) #combat-right-controls {
+      bottom: 162px;
+      right: max(18px, env(safe-area-inset-right));
+    }
+
+    #btn-fire {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid #fde047;
+      background: radial-gradient(circle at 35% 30%, #fb923c, #dc2626 68%, #7f1d1d 100%);
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.58), inset 0 2px 8px rgba(255, 255, 255, 0.35);
+      touch-action: none;
+      transition: transform 0.06s ease, box-shadow 0.08s ease;
+    }
+
+    #btn-fire .fire-ico {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    #btn-fire.firing, #btn-fire:active {
+      transform: scale(0.91);
+      box-shadow: 0 0 26px rgba(251, 146, 60, 0.95);
+    }
+
+    #btn-scope {
+      display: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(56, 189, 248, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: #bae6fd;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #btn-scope.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #btn-scope.active {
+      background: rgba(2, 132, 199, 0.92);
+      color: #ffffff;
+      border-color: #fde047;
+    }
+
+    /* Bottom-Center 200 HP Bar + Free Fire Style Medkit Button */
+    #player-hp-bar-container {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 46;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    body.mobile-mode #player-hp-bar-container {
+      bottom: 10px;
+      gap: 7px;
+    }
+
+    #btn-medkit {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(74, 222, 128, 0.72);
+      background: linear-gradient(135deg, rgba(21, 128, 61, 0.92), rgba(15, 23, 42, 0.95));
+      color: #dcfce7;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    #btn-medkit:hover {
+      border-color: #fde047;
+    }
+
+    #btn-medkit.healing {
+      border-color: #4ade80;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.7);
+    }
+
+    #player-hp-box {
+      width: 224px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid rgba(248, 250, 252, 0.35);
+      border-radius: 12px;
+      padding: 6px 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    body.mobile-mode #player-hp-box {
+      width: 164px;
+      padding: 4px 8px;
+    }
+
+    .player-hp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      color: #f8fafc;
+      margin-bottom: 4px;
+      letter-spacing: 0.6px;
+    }
+
+    .player-hp-track {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    #player-hp-trail {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 100%;
+      background: #ef4444;
+      transition: width 0.55s ease;
+    }
+
+    #player-hp-fill {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #f8fafc, #dcfce7 55%, #4ade80);
+      transition: width 0.14s ease;
+    }
+
+    /* Free Fire Medkit Progress Ring */
+    #medkit-overlay {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 54;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid #4ade80;
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.45);
+      pointer-events: none;
+    }
+
+    #medkit-overlay.show {
+      display: flex;
+    }
+
+    .medkit-ring-wrap {
+      position: relative;
+      width: 34px;
+      height: 34px;
+    }
+
+    .medkit-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 34px;
+      height: 34px;
+    }
+
+    .medkit-plus {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4ade80;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    #medkit-timer-txt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #86efac;
+      letter-spacing: 0.7px;
+    }
+
+    /* Center Aim Crosshair */
+    #combat-crosshair {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 28px;
+      height: 28px;
+      transform: translate(-50%, -50%);
+      z-index: 44;
+      pointer-events: none;
+      display: none;
+    }
+
+    #combat-crosshair.show {
+      display: block;
+    }
+
+    #combat-crosshair .ch-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin: -2px 0 0 -2px;
+      border-radius: 50%;
+      background: #fde047;
+      box-shadow: 0 0 6px #000;
+    }
+
+    #combat-crosshair .ch-line {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.85);
+      transition: transform 0.08s ease, background 0.08s ease;
+    }
+
+    #combat-crosshair .ch-t { width: 2px; height: 7px; top: 0; left: 13px; }
+    #combat-crosshair .ch-b { width: 2px; height: 7px; bottom: 0; left: 13px; }
+    #combat-crosshair .ch-l { height: 2px; width: 7px; left: 0; top: 13px; }
+    #combat-crosshair .ch-r { height: 2px; width: 7px; right: 0; top: 13px; }
+
+    #combat-crosshair.hit .ch-line,
+    #combat-crosshair.hit .ch-dot {
+      background: #ef4444;
+    }
+
+    #combat-crosshair.hit {
+      transform: translate(-50%, -50%) scale(1.28);
+    }
+
+    /* Sniper Scope Vignette Overlay */
+    #sniper-scope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      pointer-events: none;
+      display: none;
+      background: radial-gradient(circle at center, transparent 30%, rgba(2, 6, 23, 0.92) 60%);
+    }
+
+    #sniper-scope-overlay.show {
+      display: block;
+    }
+
+    #sniper-scope-overlay::before,
+    #sniper-scope-overlay::after {
+      content: '';
+      position: absolute;
+      background: rgba(239, 68, 68, 0.55);
+    }
+    #sniper-scope-overlay::before { left: 0; right: 0; top: 50%; height: 1px; }
+    #sniper-scope-overlay::after  { top: 0; bottom: 0; left: 50%; width: 1px; }
+
+    /* Free Fire Floating Damage Numbers Layer */
+    #damage-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 52;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .dmg-popup {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: #ffffff;
+      text-shadow: 0 2px 0 #000, 0 -1px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 0 10px rgba(250, 204, 21, 0.7);
+      animation: ffDmgFloat 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+      white-space: nowrap;
+    }
+
+    .dmg-popup.headshot {
+      font-size: 27px;
+      color: #ff2a2a;
+      text-shadow: 0 2px 0 #000, 0 -1px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 0 14px rgba(239, 68, 68, 0.95);
+    }
+
+    .dmg-popup.heal {
+      font-size: 21px;
+      color: #4ade80;
+      text-shadow: 0 2px 0 #000, 0 0 10px rgba(74, 222, 128, 0.8);
+    }
+
+    @keyframes ffDmgFloat {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+      18%  { opacity: 1; transform: translate(-50%, -82%) scale(1.22); }
+      65%  { opacity: 0.95; transform: translate(-50%, -155%) scale(1.0); }
+      100% { opacity: 0; transform: translate(-50%, -215%) scale(0.88); }
+    }
+
+    /* Red Screen Vignette Flash when Player Takes Damage */
+    #damage-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 43;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: inset 0 0 95px rgba(220, 38, 38, 0.85);
+      transition: opacity 0.22s ease;
+    }
+
+    #damage-vignette.flash {
+      opacity: 1;
+    }
+
 
     /* ================= DRIVING & FLYING HUD ================= */
     #driving-hud {
@@ -1671,6 +2149,7 @@
 
         <div class="top-actions">
           <div class="top-btn-row">
+            <button class="hud-icon-btn" id="btn-weapon-menu" title="Select Gun / RPG / Fist (Keys 1-6)">👊 FIST</button>
             <button class="hud-icon-btn" id="btn-camera" title="Switch Camera View (C)">🎥 CHASE</button>
             <button class="hud-icon-btn" id="btn-open-map" title="Open Full Labeled Map (M)">🗺️ MAP</button>
             <button class="hud-icon-btn" id="btn-fullscreen" title="Fullscreen Landscape">⛶</button>
@@ -1682,6 +2161,123 @@
 
       <div id="fps-counter">60 FPS</div>
       <div id="online-counter">● OFFLINE</div>
+
+      <!-- WEAPON PICKER DROPDOWN -->
+      <div id="weapon-picker-panel">
+        <div class="wp-title">
+          <span>🔫 ARSENAL / GUNS</span>
+          <span style="color:#94a3b8;font-size:9px;">1-6 KEYS</span>
+        </div>
+        <button class="wp-item active" data-weapon="fist">
+          <div class="wp-left">
+            <span class="wp-ico">👊</span>
+            <div>
+              <div class="wp-name">FIST (REMOVE GUN)</div>
+              <div class="wp-sub">Empty hands • Fast movement</div>
+            </div>
+          </div>
+          <span class="wp-key">1</span>
+        </button>
+        <button class="wp-item" data-weapon="smg">
+          <div class="wp-left">
+            <span class="wp-ico">🔫</span>
+            <div>
+              <div class="wp-name">SMG (MP40)</div>
+              <div class="wp-sub">17 DMG • Ultra Rapid Fire</div>
+            </div>
+          </div>
+          <span class="wp-key">2</span>
+        </button>
+        <button class="wp-item" data-weapon="ar">
+          <div class="wp-left">
+            <span class="wp-ico">🔫</span>
+            <div>
+              <div class="wp-name">AR (AK-47 / M4)</div>
+              <div class="wp-sub">18 DMG • Auto Rifle</div>
+            </div>
+          </div>
+          <span class="wp-key">3</span>
+        </button>
+        <button class="wp-item" data-weapon="marksman">
+          <div class="wp-left">
+            <span class="wp-ico">🎯</span>
+            <div>
+              <div class="wp-name">MARKSMAN RIFLE</div>
+              <div class="wp-sub">18 DMG • High Precision</div>
+            </div>
+          </div>
+          <span class="wp-key">4</span>
+        </button>
+        <button class="wp-item" data-weapon="sniper">
+          <div class="wp-left">
+            <span class="wp-ico">🔭</span>
+            <div>
+              <div class="wp-name">SNIPER (AWM)</div>
+              <div class="wp-sub">18 DMG • Fast Bolt + Scope</div>
+            </div>
+          </div>
+          <span class="wp-key">5</span>
+        </button>
+        <button class="wp-item" data-weapon="rpg">
+          <div class="wp-left">
+            <span class="wp-ico">🚀</span>
+            <div>
+              <div class="wp-name">RPG-7 LAUNCHER</div>
+              <div class="wp-sub">190 Veh DMG • Explosive Blast</div>
+            </div>
+          </div>
+          <span class="wp-key">6</span>
+        </button>
+      </div>
+
+      <!-- RIGHT-SIDE FIRE & SCOPE CONTROLS -->
+      <div id="combat-right-controls">
+        <button id="btn-scope" title="Toggle Sniper Scope (Right Click)">🔭 SCOPE</button>
+        <button id="btn-fire" title="Fire Weapon (PC: Left Mouse Click / Hold)">
+          <span class="fire-ico">🔥</span>
+          <span>FIRE</span>
+        </button>
+      </div>
+
+      <!-- BOTTOM-CENTER 200 HP BAR + FREE FIRE MEDKIT BUTTON -->
+      <div id="player-hp-bar-container">
+        <button id="btn-medkit" title="Use Medkit to Heal (Press B)">✚ MEDKIT</button>
+        <div id="player-hp-box">
+          <div class="player-hp-top">
+            <span>HP</span>
+            <span id="player-hp-text">200 / 200</span>
+          </div>
+          <div class="player-hp-track">
+            <div id="player-hp-trail"></div>
+            <div id="player-hp-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FREE FIRE MEDKIT PROGRESS RING -->
+      <div id="medkit-overlay">
+        <div class="medkit-ring-wrap">
+          <svg viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(74,222,128,0.22)" stroke-width="3.5"></circle>
+            <circle id="medkit-ring-circle" cx="18" cy="18" r="15" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-dasharray="94.25" stroke-dashoffset="94.25" stroke-linecap="round"></circle>
+          </svg>
+          <div class="medkit-plus">✚</div>
+        </div>
+        <div id="medkit-timer-txt">HEALING… 3.5s</div>
+      </div>
+
+      <!-- CROSSHAIR, SCOPE OVERLAY, DAMAGE POPUPS & HIT FLASH -->
+      <div id="combat-crosshair">
+        <span class="ch-line ch-t"></span>
+        <span class="ch-line ch-b"></span>
+        <span class="ch-line ch-l"></span>
+        <span class="ch-line ch-r"></span>
+        <span class="ch-dot"></span>
+      </div>
+      <div id="sniper-scope-overlay"></div>
+      <div id="damage-layer"></div>
+      <div id="damage-vignette"></div>
+
       <div id="toast-msg">Welcome to Dwivedi's City!</div>
       <div id="mobile-look-hint">👆 Swipe Screen to Rotate Camera 360°</div>
       <div id="cursor-lock-badge">🖱️ PRESS [CTRL] TO LOCK CURSOR &amp; LOOK AROUND</div>
@@ -1784,9 +2380,9 @@
         <div class="setting-row">
           <div class="setting-label-row">
             <span>Indian Traffic Density</span>
-            <span class="setting-val" id="val-traffic">22</span>
+            <span class="setting-val" id="val-traffic">10</span>
           </div>
-          <input type="range" id="slider-traffic" min="0" max="36" step="2" value="22" />
+          <input type="range" id="slider-traffic" min="0" max="36" step="2" value="10" />
         </div>
 
         <div class="setting-row">
@@ -1883,7 +2479,7 @@
         steerIntensity: 0.6,
         touchLookSensitivity: 1.4,
         autoCenterSpeed: 2.0,
-        trafficCount: 22,
+        trafficCount: 10,
         volume: 0.7,
         timeOfDay: 'day',
         cameraMode: 'chase',
@@ -1900,7 +2496,10 @@
         heading: 0,
         steerWheelAngle: 0,
         wheelSteerRad: 0,
-        health: 100,
+        health: 400,
+        maxVehicleHealth: 400,
+        recoilKick: 0,
+        kills: 0,
         gasPressed: false,
         brakePressed: false,
         pitchUpPressed: false,
@@ -1928,7 +2527,17 @@
         walkCycle: 0,
         isSwimming: false,
         nearVehicle: null,
-        cursorLocked: false
+        cursorLocked: false,
+        playerHp: 200,
+        maxPlayerHp: 200,
+        weapon: 'fist',
+        firing: false,
+        fireCooldown: 0,
+        scopeActive: false,
+        healing: false,
+        healElapsed: 0,
+        healDuration: 3.5,
+        dead: false
       };
 
       const MAX_WHEEL_DEG = 450;
@@ -2944,6 +3553,110 @@
             osc.start(now);
             osc.stop(now + 0.26);
           } catch (e) {}
+        },
+
+        playGunshot(kind = 'ar') {
+          if (!this.initialized || !this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const isHeavy = (kind === 'tank' || kind === 'missile' || kind === 'sniper');
+            const dur = kind === 'tank' ? 0.34 : (kind === 'missile' ? 0.28 : (kind === 'sniper' ? 0.22 : (kind === 'marksman' ? 0.14 : 0.09)));
+            const bufLen = Math.floor(this.ctx.sampleRate * dur);
+            const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, isHeavy ? 1.5 : 2.4);
+            }
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buf;
+            const filt = this.ctx.createBiquadFilter();
+            filt.type = 'bandpass';
+            filt.frequency.setValueAtTime(kind === 'tank' ? 240 : (kind === 'smg' ? 1450 : (kind === 'jet' || kind === 'heli' ? 880 : 1050)), now);
+            filt.Q.setValueAtTime(0.9, now);
+            const ng = this.ctx.createGain();
+            ng.gain.setValueAtTime(kind === 'tank' ? 0.55 : (kind === 'sniper' ? 0.44 : 0.30), now);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            noise.connect(filt); filt.connect(ng); ng.connect(this.master);
+            noise.start(now);
+
+            const osc = this.ctx.createOscillator();
+            const og = this.ctx.createGain();
+            osc.type = isHeavy ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(kind === 'tank' ? 120 : (kind === 'sniper' ? 220 : 185), now);
+            osc.frequency.exponentialRampToValueAtTime(34, now + Math.min(0.24, dur));
+            og.gain.setValueAtTime(kind === 'tank' ? 0.48 : 0.24, now);
+            og.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.25, dur));
+            osc.connect(og); og.connect(this.master);
+            osc.start(now); osc.stop(now + Math.min(0.26, dur + 0.01));
+          } catch (e) {}
+        },
+
+        playHitMarker(headshot = false) {
+          if (!this.initialized || !this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(headshot ? 1650 : 1120, now);
+            osc.frequency.exponentialRampToValueAtTime(headshot ? 2100 : 620, now + 0.065);
+            g.gain.setValueAtTime(headshot ? 0.28 : 0.18, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+            osc.connect(g); g.connect(this.master);
+            osc.start(now); osc.stop(now + 0.08);
+          } catch (e) {}
+        },
+
+        playExplosion(power = 1.0) {
+          if (!this.initialized || !this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const dur = 0.85;
+            const bufLen = Math.floor(this.ctx.sampleRate * dur);
+            const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, 1.35);
+            }
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buf;
+            const lp = this.ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(340, now);
+            lp.frequency.exponentialRampToValueAtTime(65, now + dur);
+            const ng = this.ctx.createGain();
+            ng.gain.setValueAtTime(Math.min(0.85, 0.58 * power), now);
+            ng.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            noise.connect(lp); lp.connect(ng); ng.connect(this.master);
+            noise.start(now);
+
+            const sub = this.ctx.createOscillator();
+            const sg = this.ctx.createGain();
+            sub.type = 'sawtooth';
+            sub.frequency.setValueAtTime(98, now);
+            sub.frequency.exponentialRampToValueAtTime(22, now + 0.55);
+            sg.gain.setValueAtTime(Math.min(0.75, 0.52 * power), now);
+            sg.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+            sub.connect(sg); sg.connect(this.master);
+            sub.start(now); sub.stop(now + 0.60);
+          } catch (e) {}
+        },
+
+        playHealDone() {
+          if (!this.initialized || !this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            [523.25, 659.25, 783.99].forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+              g.gain.setValueAtTime(0.16, now + idx * 0.07);
+              g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.22);
+              osc.connect(g); g.connect(this.master);
+              osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + 0.24);
+            });
+          } catch (e) {}
         }
       };
 
@@ -2951,28 +3664,27 @@
          3. THREE.JS SCENE & ORIGINAL NATURAL DAYLIGHT COLOR CONTRAST
       ================================================================ */
       const canvas = document.getElementById('three-canvas');
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', stencil: false });
+      // High-FPS optimized renderer: shadows disabled & MSAA off for smooth gameplay on laptops/phones!
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.0));
       renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFShadowMap;
-      renderer.shadowMap.autoUpdate = false;
-      renderer.shadowMap.needsUpdate = true;
-      const maxAniso = renderer.capabilities.getMaxAnisotropy ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 2;
+      renderer.shadowMap.enabled = false;
+      const maxAniso = renderer.capabilities.getMaxAnisotropy ? Math.min(2, renderer.capabilities.getMaxAnisotropy()) : 1;
 
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x87ceeb);
-      scene.fog = new THREE.FogExp2(0x87ceeb, 0.00042);
+      scene.fog = new THREE.FogExp2(0x87ceeb, 0.00055);
 
-      const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.3, 920);
+      const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.3, 430);
+      camera.rotation.order = 'YXZ';
 
-      // Original bright, crisp, well-balanced lighting (no dark ACES contrast!)
-      const hemiLight = new THREE.HemisphereLight(0xf0f9ff, 0x4b6b43, 0.95);
+      // Bright, crisp daylight lighting without expensive real-time shadow maps
+      const hemiLight = new THREE.HemisphereLight(0xf0f9ff, 0x4b6b43, 1.02);
       scene.add(hemiLight);
 
       const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.05);
       sunLight.position.set(110, 175, 85);
-      sunLight.castShadow = true;
+      sunLight.castShadow = false;
       sunLight.shadow.mapSize.width = 512;
       sunLight.shadow.mapSize.height = 512;
       sunLight.shadow.bias = -0.0005;
@@ -2996,7 +3708,7 @@
       const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.86, fog: false });
       const cloudPuffGeo = new THREE.SphereGeometry(1, 8, 6);
       const driftingClouds = [];
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 10; i++) {
         const cl = new THREE.Group();
         const puffs = 3 + (i % 3);
         for (let p = 0; p < puffs; p++) {
@@ -3039,11 +3751,19 @@
       const streetLampPositions = [];
       const nightStreetPointLights = [];
       let nightPointLightIntensity = 0;
+      let nightLightsAttached = false;
       for (let i = 0; i < 4; i++) {
         const pl = new THREE.PointLight(0xffd573, 0, 42, 1.6);
         pl.position.set(0, 7.6, 0);
-        scene.add(pl);
         nightStreetPointLights.push(pl);
+      }
+      function setNightPointLightsAttached(attached) {
+        if (attached === nightLightsAttached) return;
+        nightLightsAttached = attached;
+        nightStreetPointLights.forEach(pl => {
+          if (attached) scene.add(pl);
+          else scene.remove(pl);
+        });
       }
 
       let playerCar = null;
@@ -3072,7 +3792,13 @@
         targetL.position.set(-1.1, 0.0, -24);
         targetR.position.set(1.1, 0.0, -24);
         roadGlow.position.set(0, 0.095, -13.5);
-        vehicle.root.add(spotL, spotR, targetL, targetR, roadGlow);
+        vehicle.root.add(targetL, targetR, roadGlow);
+        if (settings.timeOfDay !== 'day') {
+          vehicle.root.add(spotL, spotR);
+        } else {
+          if (spotL.parent) spotL.parent.remove(spotL);
+          if (spotR.parent) spotR.parent.remove(spotR);
+        }
         applyTimeOfDay(settings.timeOfDay);
       }
 
@@ -3099,10 +3825,13 @@
           streetLightGlowGroup.visible = false;
           nightPointLightIntensity = 0;
           nightStreetPointLights.forEach(pl => { pl.intensity = 0; });
+          setNightPointLightsAttached(false);
 
           if (playerHeadlightRig) {
             playerHeadlightRig.spotL.intensity = 0;
             playerHeadlightRig.spotR.intensity = 0;
+            if (playerHeadlightRig.spotL.parent) playerHeadlightRig.spotL.parent.remove(playerHeadlightRig.spotL);
+            if (playerHeadlightRig.spotR.parent) playerHeadlightRig.spotR.parent.remove(playerHeadlightRig.spotR);
             playerHeadlightRig.roadGlow.visible = false;
           }
           if (playerCar && playerCar.headlightMat) playerCar.headlightMat.emissiveIntensity = 0.9;
@@ -3126,8 +3855,10 @@
           sharedLightConeMat.opacity = 0.14;
           streetLightGlowGroup.visible = true;
           nightPointLightIntensity = 0.95;
+          setNightPointLightsAttached(true);
 
           if (playerHeadlightRig) {
+            if (playerCar && playerCar.root) playerCar.root.add(playerHeadlightRig.spotL, playerHeadlightRig.spotR);
             playerHeadlightRig.spotL.intensity = 1.1;
             playerHeadlightRig.spotR.intensity = 1.1;
             playerHeadlightRig.roadGlow.visible = true;
@@ -3154,8 +3885,10 @@
           sharedLightConeMat.opacity = 0.24;
           streetLightGlowGroup.visible = true;
           nightPointLightIntensity = 2.15;
+          setNightPointLightsAttached(true);
 
           if (playerHeadlightRig) {
+            if (playerCar && playerCar.root) playerCar.root.add(playerHeadlightRig.spotL, playerHeadlightRig.spotR);
             playerHeadlightRig.spotL.intensity = 2.6;
             playerHeadlightRig.spotR.intensity = 2.6;
             playerHeadlightRig.roadGlow.visible = true;
@@ -7002,7 +7735,7 @@
           const sol = createRealisticHuman({ shirt: 0x3f6212, pants: 0x365314, helmet: true, helmetColor: 0x365314, longSleeve: true });
           sol.root.position.set(scfg.x, 0.04, scfg.z);
           scene.add(sol.root);
-          animatedSoldiers.push({ sol, ...scfg, phase: idx * 1.1 });
+          animatedSoldiers.push({ sol, ...scfg, phase: idx * 1.1, hp: 200, maxHp: 200, dead: false, respawnTimer: 0, hpBar: null, spawnX: scfg.x, spawnZ: scfg.z });
         });
       }
 
@@ -9867,7 +10600,7 @@
       function buildBirds() {
         const birdMat = new THREE.MeshLambertMaterial({ color: 0x1e293b, side: THREE.DoubleSide });
         const wingGeo = new THREE.PlaneGeometry(1.1, 0.35);
-        for (let i = 0; i < 28; i++) {
+        for (let i = 0; i < 6; i++) {
           const g = new THREE.Group();
           const wingL = new THREE.Mesh(wingGeo, birdMat);
           wingL.position.x = -0.55;
@@ -10054,7 +10787,7 @@
         buildDwivediRoyalMansion();
         buildExtraLandmarks();
         buildBirds();
-        spawnWalkingPedestrians(48);
+        spawnWalkingPedestrians(18);
       }
 
       /* ================================================================
@@ -10578,7 +11311,14 @@
             axis,
             dir: Math.random() < 0.5 ? 1 : -1,
             speed: 1.5 + Math.random() * 0.9,
-            phase: Math.random() * Math.PI * 2
+            phase: Math.random() * Math.PI * 2,
+            hp: 200,
+            maxHp: 200,
+            dead: false,
+            respawnTimer: 0,
+            hpBar: null,
+            spawnX: x,
+            spawnZ: z
           });
         }
       }
@@ -11735,6 +12475,7 @@
 
         for (let i = 0; i < trafficCars.length; i++) {
           const c = trafficCars[i];
+          if (c.vehicle && c.vehicle.destroyed) continue;
           const vx = c.axis === 'x' ? c.dir : 0;
           const vz = c.axis === 'z' ? c.dir : 0;
           let blocked = false;
@@ -11964,7 +12705,11 @@
                   pos.z += (dz / dist) * push;
                   sx += (dx / dist) * push;
                   sz += (dz / dist) * push;
-                  hitImpact = Math.max(hitImpact, Math.abs(state.speed));
+                  const imp = Math.abs(state.speed);
+                  hitImpact = Math.max(hitImpact, imp);
+                  if (imp > 5.0 && state.crashCooldown <= 0 && typeof damageVehicle === 'function') {
+                    damageVehicle(pk.vehicle, Math.min(70, Math.round(imp * 2.5)), false);
+                  }
                 }
               }
 
@@ -11984,7 +12729,11 @@
                     pos.z += (dz / dist) * push;
                     sx += (dx / dist) * push;
                     sz += (dz / dist) * push;
-                    hitImpact = Math.max(hitImpact, Math.abs(state.speed));
+                    const imp = Math.abs(state.speed);
+                    hitImpact = Math.max(hitImpact, imp);
+                    if (imp > 5.0 && state.crashCooldown <= 0 && typeof damageVehicle === 'function') {
+                      damageVehicle(tc.vehicle, Math.min(75, Math.round(imp * 2.8)), false);
+                    }
                   }
                 }
                 // Solid Collision with Petrol Pump Refueling Cars (No Ghosting!)
@@ -12014,12 +12763,16 @@
                   if (dSq < minR * minR) {
                     const dist = Math.sqrt(dSq) || 0.001;
                     const push = minR - dist;
-                    // Push pedestrian slightly out of bumper & slow car subtly
+                    if (wp.dead) continue;
                     wpPos.x -= (dx / dist) * push * 0.72;
                     wpPos.z -= (dz / dist) * push * 0.72;
                     pos.x += (dx / dist) * push * 0.28;
                     pos.z += (dz / dist) * push * 0.28;
-                    state.speed *= 0.86;
+                    const carSpd = Math.abs(state.speed);
+                    if (carSpd > 8.0 && typeof damageNpc === 'function') {
+                      damageNpc(wp, Math.min(120, Math.round(carSpd * 5.2)), wpPos.clone().add(new THREE.Vector3(0, 1.3, 0)), false, 'Civilian');
+                    }
+                    state.speed *= 0.88;
                   }
                 }
               }
@@ -12035,17 +12788,14 @@
           pos.z = Math.max(-432, Math.min(582, pos.z));
         }
 
-        if (hitImpact > 2.2) {
+        if (hitImpact > 2.4) {
           state.speed *= -0.18;
           if (state.crashCooldown <= 0) {
-            const dmg = Math.min(22, Math.round(hitImpact * 0.75));
-            state.health = Math.max(0, state.health - dmg);
-            audio.playCrash(Math.min(1, hitImpact / 25));
-            state.crashCooldown = 0.55;
-            updateHealthHUD();
-            if (state.health === 0) {
-              showToast("Vehicle Damaged! Auto-Repairing...");
-              setTimeout(() => { state.health = 100; updateHealthHUD(); }, 1400);
+            const dmg = Math.min(85, Math.max(14, Math.round(hitImpact * 3.2)));
+            audio.playCrash(Math.min(1, hitImpact / 22));
+            state.crashCooldown = 0.45;
+            if (playerCar && typeof damageVehicle === 'function') {
+              damageVehicle(playerCar, dmg, true);
             }
           }
         }
@@ -12161,6 +12911,7 @@
 
         for (let i = 0; i < parkedVehicles.length; i++) {
           const pk = parkedVehicles[i];
+          if (pk.vehicle && pk.vehicle.destroyed) continue;
           const maxR = pk.vehicle.enterRadius || 6.8;
           const d = Math.hypot(pk.x - px, pk.z - pz);
           if (d < maxR && d < bestScore) {
@@ -12170,6 +12921,7 @@
         }
         for (let i = 0; i < trafficCars.length; i++) {
           const tc = trafficCars[i];
+          if (tc.vehicle && tc.vehicle.destroyed) continue;
           const maxR = tc.vehicle.enterRadius || 6.8;
           const d = Math.hypot(tc.x - px, tc.z - pz);
           if (d < maxR && d < bestScore) {
@@ -12255,6 +13007,7 @@
         elBtnSigRight.classList.remove('active');
         document.body.classList.remove('flying-mode');
         document.body.classList.add('on-foot');
+        if (typeof refreshCombatUI === 'function') refreshCombatUI();
         updateVehicleActionUI();
         showToast("On Foot — Walk, Run, Jump or Enter Any Car, Tank, Helicopter or Jet!");
       }
@@ -12289,6 +13042,9 @@
         state.roll = 0;
         state.steerWheelAngle = 0;
         state.camLookYaw = 0;
+        if (playerCar.hp == null) { playerCar.hp = 400; playerCar.maxHp = 400; }
+        state.health = playerCar.hp;
+        updateHealthHUD();
         state.mode = 'driving';
         state.nearVehicle = null;
         state.joyX = 0;
@@ -12304,6 +13060,7 @@
           settings.cameraMode = 'chase';
           document.querySelectorAll('#seg-camera .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === 'chase'));
         }
+        if (typeof refreshCombatUI === 'function') refreshCombatUI();
         updateVehicleActionUI();
         if (playerCar.vehicleType === 'helicopter') {
           showToast(`Piloting ${playerCar.name}! Hold CLIMB [Space] to Lift Off!`);
@@ -12454,13 +13211,30 @@
             const swing = Math.sin(state.walkCycle) * (isRunning ? 0.85 : 0.55);
             playerChar.legL.rotation.x = swing;
             playerChar.legR.rotation.x = -swing;
-            playerChar.armL.rotation.x = -swing * 0.9;
-            playerChar.armR.rotation.x = swing * 0.9;
+            if (state.weapon === 'fist') {
+              playerChar.armL.rotation.x = -swing * 0.9;
+              playerChar.armR.rotation.x = swing * 0.9;
+            }
           } else {
             playerChar.legL.rotation.x *= 0.8;
             playerChar.legR.rotation.x *= 0.8;
-            playerChar.armL.rotation.x *= 0.8;
-            playerChar.armR.rotation.x *= 0.8;
+            if (state.weapon === 'fist') {
+              playerChar.armL.rotation.x *= 0.8;
+              playerChar.armR.rotation.x *= 0.8;
+            }
+          }
+          if (state.weapon !== 'fist') {
+            if (state.firing || horizSpd < 0.25) {
+              let aimDiff = state.camYaw - playerChar.yaw;
+              while (aimDiff > Math.PI) aimDiff -= Math.PI * 2;
+              while (aimDiff < -Math.PI) aimDiff += Math.PI * 2;
+              playerChar.yaw += aimDiff * Math.min(1, dt * 16);
+              playerChar.root.rotation.y = playerChar.yaw;
+            }
+            const aimPitch = Math.max(-0.45, Math.min(0.45, -state.camLookPitch * 0.85));
+            const kick = state.recoilKick || 0;
+            playerChar.armR.rotation.x = Math.PI * 0.5 + aimPitch + kick;
+            playerChar.armL.rotation.x = Math.PI * 0.42 + aimPitch * 0.7 + kick * 0.5;
           }
         }
 
@@ -12763,22 +13537,33 @@
       const camLookTarget = new THREE.Vector3();
 
       function updateCamera(dt, frameCount) {
+        // Dynamic camera far plane: tighter on ground for max FPS, expands cleanly when flying high!
+        const desiredFar = state.altitude > 16 ? 720 : 430;
+        if (Math.abs(camera.far - desiredFar) > 20) {
+          camera.far = desiredFar;
+          camera.updateProjectionMatrix();
+        }
+
         if (state.mode === 'onfoot' && playerChar) {
           const p = playerChar.root.position;
           const inKvSchool = (Math.abs(p.x) < 22.8 && p.z > 373.5 && p.z < 493.0 && p.y < 16.5);
           const inBadminton = (p.x >= -109.2 && p.x <= -66.8 && p.z >= 372.8 && p.z <= 403.2 && p.y < 7.8);
           const indoorZ = getIndoorZone(p.x, p.z, p.y);
-          const dist = inKvSchool
-            ? Math.min(4.1, 4.4 * state.camZoom)
-            : (indoorZ ? Math.min(3.9, 4.2 * state.camZoom) : (inBadminton ? Math.min(4.8, 5.0 * state.camZoom) : (5.4 * state.camZoom)));
-          const pitchClamped = (inKvSchool || indoorZ)
-            ? Math.max(-0.08, Math.min(0.28, state.camLookPitch))
-            : (inBadminton ? Math.max(-0.08, Math.min(0.45, state.camLookPitch)) : Math.max(-0.15, Math.min(0.75, state.camLookPitch)));
-          const horiz = Math.cos(pitchClamped) * dist;
-          let camY = Math.max(state.isSwimming ? 0.85 : 0.4, p.y + (state.isSwimming ? 2.15 : 1.65) + Math.sin(pitchClamped) * dist);
+          const baseDist = (inKvSchool || indoorZ) ? 3.8 : (inBadminton ? 4.4 : 4.9);
+          const dist = Math.min(baseDist * state.camZoom, inKvSchool ? 4.1 : 7.0);
+
+          // FREE FIRE UNIFIED SINGLE-AXIS RIG: Steady shoulder height, zero sudden jump between Fist & Guns!
+          const pitchClamped = Math.max(-0.28, Math.min(0.32, state.camLookPitch));
+          const rightX = Math.cos(state.camYaw);
+          const rightZ = -Math.sin(state.camYaw);
+          const shoulderOff = state.isSwimming ? 0.0 : (state.scopeActive ? 0.42 : 0.62);
+
+          // Camera height stays level & steady (subtle vertical parallax, never swooping wildly!)
+          let camY = p.y + (state.isSwimming ? 2.10 : 1.92) + Math.sin(pitchClamped) * (dist * 0.42);
+          camY = Math.max(p.y + 0.95, camY);
           if (inKvSchool) {
             const fBase = p.y >= 10.4 ? 12.2 : (p.y >= 4.4 ? 6.2 : 0.2);
-            camY = Math.min(fBase + 5.1, Math.max(p.y + 1.15, camY));
+            camY = Math.min(fBase + 5.0, Math.max(p.y + 1.15, camY));
           } else if (indoorZ) {
             camY = Math.min(indoorZ.ceilY - 0.55, Math.max(p.y + 1.15, camY));
           } else if (inBadminton) {
@@ -12786,19 +13571,28 @@
           }
 
           camPosTarget.set(
-            p.x + Math.sin(state.camYaw) * horiz,
+            p.x + Math.sin(state.camYaw) * dist + rightX * shoulderOff,
             camY,
-            p.z + Math.cos(state.camYaw) * horiz
+            p.z + Math.cos(state.camYaw) * dist + rightZ * shoulderOff
           );
-          camLookTarget.set(p.x, p.y + 1.35, p.z);
-          camera.position.lerp(camPosTarget, Math.min(1, dt * 11));
+
+          // Pure single-axis aim target straight ahead along (camYaw, pitchClamped)
+          const lookDist = 36;
+          camLookTarget.set(
+            camPosTarget.x - Math.sin(state.camYaw) * Math.cos(pitchClamped) * lookDist,
+            camPosTarget.y - Math.sin(pitchClamped) * lookDist - 0.14,
+            camPosTarget.z - Math.cos(state.camYaw) * Math.cos(pitchClamped) * lookDist
+          );
+
+          const targetFov = (state.scopeActive && (state.weapon === 'sniper' || state.weapon === 'marksman')) ? 24 : 62;
+          if (Math.abs(camera.fov - targetFov) > 0.2) {
+            camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 14);
+            camera.updateProjectionMatrix();
+          }
+          camera.position.lerp(camPosTarget, Math.min(1, dt * 16));
           camera.lookAt(camLookTarget);
 
-          if (frameCount % 4 === 0) {
-            const sx = Math.round(p.x * 0.5) * 2;
-            const sz = Math.round(p.z * 0.5) * 2;
-            sunLight.position.set(sx + sunOffset.x, sunOffset.y, sz + sunOffset.z);
-            sunLight.target.position.set(sx, 0, sz);
+          if (frameCount % 16 === 0) {
             sunDisc.position.set(p.x + sunOffset.x * 2.8, sunOffset.y * 2.4, p.z + sunOffset.z * 2.8);
           }
           return;
@@ -12807,9 +13601,10 @@
         if (!playerCar) return;
         const p = playerCar.root.position;
 
-        if (!sceneDragging && activeCanvasPointers.size === 0 && !state.cursorLocked && Math.abs(state.camLookYaw) > 0.001) {
+        // Pause auto-recenter while aiming/firing an armed vehicle so crosshair stays locked on target!
+        if (!state.firing && !sceneDragging && activeCanvasPointers.size === 0 && !state.cursorLocked && Math.abs(state.camLookYaw) > 0.001) {
           state.camDragIdleTimer += dt;
-          const recenterDelay = settings.deviceMode === 'mobile' ? 3.4 : 2.6;
+          const recenterDelay = settings.deviceMode === 'mobile' ? 3.8 : 3.2;
           if (state.camDragIdleTimer > recenterDelay) {
             state.camLookYaw *= Math.pow(0.08, dt);
             if (Math.abs(state.camLookYaw) < 0.005) state.camLookYaw = 0;
@@ -12819,35 +13614,42 @@
         const viewHeading = state.heading + state.camLookYaw;
         const sinH = Math.sin(viewHeading);
         const cosH = Math.cos(viewHeading);
+        const drvPitch = Math.max(-0.22, Math.min(0.30, state.camLookPitch));
 
         if (settings.cameraMode === 'cockpit') {
           const ch = playerCar.camHeight || 1.28;
           const cz = playerCar.cockpitZ !== undefined ? playerCar.cockpitZ : -0.38;
           camPosTarget.set(p.x + Math.sin(state.heading) * cz, p.y + ch, p.z + Math.cos(state.heading) * cz);
-          camLookTarget.set(p.x - sinH * 36, p.y + ch - 0.12 + Math.sin(state.pitch) * 14, p.z - cosH * 36);
+          camLookTarget.set(p.x - sinH * 42, p.y + ch - Math.sin(drvPitch) * 26 + Math.sin(state.pitch) * 14, p.z - cosH * 42);
           camera.position.copy(camPosTarget);
           camera.lookAt(camLookTarget);
         } else if (settings.cameraMode === 'hood') {
           const hy = playerCar.hoodY || 1.22;
           const hz = playerCar.cockpitZ !== undefined ? playerCar.cockpitZ - 1.0 : -1.18;
           camPosTarget.set(p.x + Math.sin(state.heading) * hz, p.y + hy, p.z + Math.cos(state.heading) * hz);
-          camLookTarget.set(p.x - sinH * 36, p.y + hy - 0.17 + Math.sin(state.pitch) * 14, p.z - cosH * 36);
+          camLookTarget.set(p.x - sinH * 42, p.y + hy - Math.sin(drvPitch) * 26 + Math.sin(state.pitch) * 14, p.z - cosH * 42);
           camera.position.copy(camPosTarget);
           camera.lookAt(camLookTarget);
         } else {
           const cDist = (playerCar.camDist || 9.2) * state.camZoom;
-          const cElev = (playerCar.camElev || 4.1) * (0.7 + state.camLookPitch * 2.0);
-          camPosTarget.set(p.x + sinH * cDist, p.y + Math.max(1.8, cElev), p.z + cosH * cDist);
-          camLookTarget.set(p.x - sinH * 14, p.y + Math.max(1.4, (playerCar.camElev || 4.1) * 0.42), p.z - cosH * 14);
-          camera.position.lerp(camPosTarget, Math.min(1, dt * 8.5));
+          const baseElev = playerCar.camElev || 4.1;
+          const cElev = Math.max(1.8, baseElev + Math.sin(drvPitch) * cDist * 0.35);
+          camPosTarget.set(p.x + sinH * cDist, p.y + cElev, p.z + cosH * cDist);
+          camLookTarget.set(
+            p.x - sinH * 28,
+            p.y + Math.max(0.8, baseElev * 0.45) - Math.sin(drvPitch) * 18 + Math.sin(state.pitch) * 10,
+            p.z - cosH * 28
+          );
+          camera.position.lerp(camPosTarget, Math.min(1, dt * 10.5));
           camera.lookAt(camLookTarget);
         }
 
-        if (frameCount % 4 === 0) {
-          const sx = Math.round(p.x * 0.5) * 2;
-          const sz = Math.round(p.z * 0.5) * 2;
-          sunLight.position.set(sx + sunOffset.x, sunOffset.y, sz + sunOffset.z);
-          sunLight.target.position.set(sx, 0, sz);
+        if (camera.fov !== 62) {
+          camera.fov += (62 - camera.fov) * Math.min(1, dt * 12);
+          if (Math.abs(camera.fov - 62) < 0.2) camera.fov = 62;
+          camera.updateProjectionMatrix();
+        }
+        if (frameCount % 12 === 0) {
           sunDisc.position.set(p.x + sunOffset.x * 2.8, sunOffset.y * 2.4, p.z + sunOffset.z * 2.8);
         }
       }
@@ -13133,6 +13935,16 @@
         if (pz < -110) {
           for (let i = 0; i < animatedSoldiers.length; i++) {
             const s = animatedSoldiers[i];
+            if (s.dead) {
+              s.respawnTimer -= dt;
+              if (s.respawnTimer <= 0) {
+                s.dead = false; s.hp = s.maxHp;
+                s.sol.root.rotation.z = 0;
+                s.sol.root.position.set(s.spawnX, 0.04, s.spawnZ);
+                if (s.hpBar) s.hpBar.visible = false;
+              }
+              continue;
+            }
             if (!s.patrol) continue;
             const pos = s.sol.root.position;
             if (s.axis === 'x') {
@@ -13184,6 +13996,17 @@
 
         for (let i = 0; i < walkingPedestrians.length; i++) {
           const wp = walkingPedestrians[i];
+          if (wp.dead) {
+            wp.respawnTimer -= dt;
+            if (wp.respawnTimer <= 0) {
+              wp.dead = false;
+              wp.hp = wp.maxHp;
+              wp.human.root.rotation.z = 0;
+              wp.human.root.position.set(wp.spawnX, 0.05, wp.spawnZ);
+              if (wp.hpBar) wp.hpBar.visible = false;
+            }
+            continue;
+          }
           const pos = wp.human.root.position;
           if (Math.abs(pos.x - px) > 190 || Math.abs(pos.z - pz) > 190) continue;
           if (wp.axis === 'z') {
@@ -13670,10 +14493,16 @@
       }
 
       function updateHealthHUD() {
-        elHealthFill.style.width = `${state.health}%`;
-        elHealthFill.style.background = state.health > 50
+        const curHp = playerCar && playerCar.hp != null ? playerCar.hp : state.health;
+        const maxHp = (playerCar && playerCar.maxHp) || state.maxVehicleHealth || 400;
+        const pct = Math.max(0, Math.min(100, (curHp / maxHp) * 100));
+        elHealthFill.style.width = `${pct}%`;
+        elHealthFill.style.background = pct > 50
           ? 'linear-gradient(90deg, #22c55e, #4ade80)'
-          : (state.health > 25 ? 'linear-gradient(90deg, #f59e0b, #fbbf24)' : 'linear-gradient(90deg, #dc2626, #f87171)');
+          : (pct > 25 ? 'linear-gradient(90deg, #f59e0b, #fbbf24)' : 'linear-gradient(90deg, #dc2626, #f87171)');
+        if (elHealthFill.parentElement) {
+          elHealthFill.parentElement.title = `Vehicle HP: ${Math.round(curHp)} / ${maxHp}`;
+        }
       }
 
       let prevVehicleActionTxt = '';
@@ -13844,6 +14673,7 @@
         elDeviceModal.classList.remove('open');
         state.started = true;
         if (typeof connectMultiplayer === 'function') connectMultiplayer();
+        if (typeof refreshCombatUI === 'function') refreshCombatUI();
         enterMobileFullscreenLandscape();
         checkMobileOrientation();
         showToast("📱 Phone Mode Ready! Left Joystick • Swipe Screen for 360° View!");
@@ -13860,6 +14690,7 @@
         elDeviceModal.classList.remove('open');
         state.started = true;
         if (typeof connectMultiplayer === 'function') connectMultiplayer();
+        if (typeof refreshCombatUI === 'function') refreshCombatUI();
         showToast("Welcome Home! Press [CTRL] to Lock Cursor, Explore Your Villa or Drive Your Ferrari [F]!");
       });
 
@@ -14070,11 +14901,23 @@
       const activeCanvasPointers = new Map();
       let prevPinchDist = null;
 
+      canvas.addEventListener('contextmenu', e => e.preventDefault());
       canvas.addEventListener('pointerdown', e => {
         if (!state.started || state.paused || state.mapOpen) return;
         if (e.pointerId === joyPid || e.pointerId === wheelPointerId) return;
         e.preventDefault();
         audio.init();
+        if (e.pointerType === 'mouse' && settings.deviceMode === 'pc') {
+          if (e.button === 2 && state.mode === 'onfoot' && (state.weapon === 'sniper' || state.weapon === 'marksman')) {
+            if (typeof toggleSniperScope === 'function') toggleSniperScope();
+            return;
+          }
+          if (e.button === 0 && typeof canCurrentlyFire === 'function' && canCurrentlyFire()) {
+            state.firing = true;
+            if (typeof tryFireNow === 'function') tryFireNow();
+            if (state.cursorLocked) return;
+          }
+        }
         if (elMobileLookHint) elMobileLookHint.classList.remove('show');
         try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
 
@@ -14124,16 +14967,20 @@
         const sens = isTouch ? (0.0072 * settings.touchLookSensitivity) : 0.0065;
         const pitchSens = isTouch ? (0.0050 * settings.touchLookSensitivity) : 0.0042;
 
+        // Free Fire Style Smooth Single-Axis Aim Clamp (No wild vertical scene tilt or axis flip!)
         if (state.mode === 'onfoot') {
           state.camYaw -= dx * sens;
-          state.camLookPitch = Math.max(-0.15, Math.min(0.75, state.camLookPitch + dy * pitchSens));
+          state.camLookPitch = Math.max(-0.28, Math.min(0.32, state.camLookPitch + dy * pitchSens * 0.72));
         } else {
           state.camLookYaw -= dx * sens;
-          state.camLookPitch = Math.max(0.02, Math.min(0.65, state.camLookPitch + dy * pitchSens * 0.85));
+          state.camLookPitch = Math.max(-0.22, Math.min(0.30, state.camLookPitch + dy * pitchSens * 0.65));
         }
       });
 
       function stopSceneDrag(e) {
+        if (e.pointerType === 'mouse' && e.button === 0) {
+          state.firing = false;
+        }
         if (activeCanvasPointers.has(e.pointerId)) {
           activeCanvasPointers.delete(e.pointerId);
         }
@@ -14189,12 +15036,13 @@
         const dy = e.movementY || 0;
         state.camDragIdleTimer = 0;
 
+        // Free Fire Style Smooth Single-Axis Aim Clamp (Left/Right = Yaw, Up/Down = Controlled Aim Pitch)
         if (state.mode === 'onfoot') {
-          state.camYaw -= dx * 0.0042;
-          state.camLookPitch = Math.max(-0.15, Math.min(0.75, state.camLookPitch + dy * 0.0032));
+          state.camYaw -= dx * 0.0040;
+          state.camLookPitch = Math.max(-0.28, Math.min(0.32, state.camLookPitch + dy * 0.0024));
         } else {
-          state.camLookYaw -= dx * 0.0042;
-          state.camLookPitch = Math.max(0.02, Math.min(0.65, state.camLookPitch + dy * 0.0028));
+          state.camLookYaw -= dx * 0.0040;
+          state.camLookPitch = Math.max(-0.22, Math.min(0.30, state.camLookPitch + dy * 0.0022));
         }
       });
 
@@ -14294,7 +15142,8 @@
           state.altitude = 0;
           state.pitch = 0;
           state.roll = 0;
-          state.health = 100;
+          if (typeof restoreVehicle === 'function') restoreVehicle(playerCar);
+          state.health = 400;
           updateHealthHUD();
         }
         toggleSettings(false);
@@ -14321,7 +15170,22 @@
           if (state.mapOpen) toggleFullMap(false);
           else if (!state.cursorLocked) toggleSettings();
         } else if (!state.paused && !state.mapOpen) {
-          if (e.code === 'KeyF') {
+          if (e.code === 'Digit1') {
+            if (typeof equipWeapon === 'function') equipWeapon('fist');
+          } else if (e.code === 'Digit2') {
+            if (typeof equipWeapon === 'function') equipWeapon('smg');
+          } else if (e.code === 'Digit3') {
+            if (typeof equipWeapon === 'function') equipWeapon('ar');
+          } else if (e.code === 'Digit4') {
+            if (typeof equipWeapon === 'function') equipWeapon('marksman');
+          } else if (e.code === 'Digit5') {
+            if (typeof equipWeapon === 'function') equipWeapon('sniper');
+          } else if (e.code === 'Digit6') {
+            if (typeof equipWeapon === 'function') equipWeapon('rpg');
+          } else if (e.code === 'KeyB' && !e.repeat) {
+            e.preventDefault();
+            if (typeof startMedkitHeal === 'function') startMedkitHeal();
+          } else if (e.code === 'KeyF') {
             e.preventDefault();
             if (state.mode === 'driving') exitCurrentVehicle();
             else enterNearestVehicle();
@@ -14419,7 +15283,44 @@
         Array.from(dynamicSet).forEach(markDynamicAncestors);
 
         scene.updateMatrixWorld(true);
+        // 1) Downgrade heavy PBR MeshStandardMaterial -> fast MeshLambertMaterial (massive GPU FPS boost!)
+        const stdToLambert = new WeakMap();
+        function downgradeMaterial(mat) {
+          if (!mat || !mat.isMeshStandardMaterial) return mat;
+          if (stdToLambert.has(mat)) return stdToLambert.get(mat);
+          const lam = new THREE.MeshLambertMaterial({
+            color: mat.color ? mat.color.clone() : new THREE.Color(0xffffff),
+            map: mat.map || null,
+            emissive: mat.emissive ? mat.emissive.clone() : new THREE.Color(0x000000),
+            emissiveIntensity: mat.emissiveIntensity != null ? mat.emissiveIntensity : 1,
+            transparent: !!mat.transparent,
+            opacity: mat.opacity != null ? mat.opacity : 1,
+            side: mat.side,
+            fog: mat.fog !== false
+          });
+          stdToLambert.set(mat, lam);
+          return lam;
+        }
+
+        const keptDynamicMats = new Set([sharedStreetBulbMat]);
+        parkedVehicles.forEach(p => {
+          const v = p.vehicle;
+          if (!v) return;
+          ['headlightMat', 'brakeMat', 'reverseMat', 'sigLeftMat', 'sigRightMat', 'sirenRedMat', 'sirenBlueMat'].forEach(k => {
+            if (v[k]) keptDynamicMats.add(v[k]);
+          });
+        });
+
         scene.traverse(obj => {
+          obj.castShadow = false;
+          obj.receiveShadow = false;
+          if (obj.isMesh && obj.material) {
+            if (Array.isArray(obj.material)) {
+              obj.material = obj.material.map(m => keptDynamicMats.has(m) ? m : downgradeMaterial(m));
+            } else if (!keptDynamicMats.has(obj.material)) {
+              obj.material = downgradeMaterial(obj.material);
+            }
+          }
           if (obj === scene) return;
           if (!dynamicSet.has(obj)) {
             let insideDynamic = false;
@@ -14431,6 +15332,22 @@
             }
           }
         });
+
+        // 2) Spatial Distance Culling Registry for static top-level scene props (cuts draw calls ~70%!)
+        const cullItems = [];
+        const tmpBox = new THREE.Box3();
+        const tmpCtr = new THREE.Vector3();
+        const tmpSz = new THREE.Vector3();
+        scene.children.forEach(child => {
+          if (dynamicSet.has(child) || child.isLight || child === skyDecorGroup || child === cloudGroup) return;
+          tmpBox.setFromObject(child);
+          if (tmpBox.isEmpty()) return;
+          tmpBox.getSize(tmpSz);
+          if (tmpSz.x > 85 || tmpSz.z > 85) return;
+          tmpBox.getCenter(tmpCtr);
+          cullItems.push({ obj: child, cx: tmpCtr.x, cz: tmpCtr.z, rad: Math.max(tmpSz.x, tmpSz.z) * 0.5 });
+        });
+        window.__staticCullItems = cullItems;
       })();
       playerChar = buildPlayerCharacter();
       playerCar = null;
@@ -14466,6 +15383,16 @@
             elFpsCounter.style.color = curFps >= 50 ? '#4ade80' : (curFps >= 30 ? '#facc15' : '#f87171');
             elFpsCounter.style.borderColor = curFps >= 50 ? 'rgba(74,222,128,0.48)' : (curFps >= 30 ? 'rgba(250,204,21,0.55)' : 'rgba(248,113,113,0.6)');
           }
+          if (state.started) {
+            const curPr = renderer.getPixelRatio();
+            if (curFps < 28 && curPr > 0.72) {
+              renderer.setPixelRatio(0.72);
+            } else if (curFps < 38 && curPr > 0.85) {
+              renderer.setPixelRatio(0.85);
+            } else if (curFps >= 52 && curPr < 1.0) {
+              renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.0));
+            }
+          }
         }
 
         if (state.started && !state.paused) {
@@ -14477,6 +15404,7 @@
           }
           updateTraffic(dt);
           updateWorldAnimations(dt, elapsed, frameCount);
+          if (typeof updateCombat === 'function') updateCombat(dt, elapsed);
           if (typeof tickMultiplayer === 'function') tickMultiplayer(dt, now);
         }
 
@@ -14500,7 +15428,19 @@
           elGearPill.textContent = gearTxt;
         }
 
-        if (frameCount % 10 === 0) {
+        if (frameCount % 6 === 0 && window.__staticCullItems) {
+          const pPos = getPlayerWorldPos();
+          const px = pPos.x, pz = pPos.z;
+          const maxD = state.altitude > 16 ? 500 : 255;
+          const list = window.__staticCullItems;
+          for (let i = 0; i < list.length; i++) {
+            const it = list[i];
+            const lim = maxD + it.rad;
+            const vis = (Math.abs(it.cx - px) <= lim && Math.abs(it.cz - pz) <= lim);
+            if (it.obj.visible !== vis) it.obj.visible = vis;
+          }
+        }
+        if (frameCount % 15 === 0) {
           const pPos = getPlayerWorldPos();
           const zName = getZoneName(pPos.x, pPos.z);
           if (zName !== prevZoneTxt) {
@@ -14511,11 +15451,7 @@
           if (state.mapOpen) drawFullMap();
         }
 
-        // Smart shadow map cadence: every 4th frame on ground, every 12th frame high in flight -> silky smooth 60 FPS!
-        const shadowStep = state.altitude > 20 ? 12 : 4;
-        if (frameCount % shadowStep === 0) {
-          renderer.shadowMap.needsUpdate = true;
-        }
+        // Shadows disabled for maximum FPS!
 
         renderer.render(scene, camera);
       }
@@ -14608,28 +15544,53 @@
         }
       }
 
-      function makeNameTagSprite(name, badge) {
-        const c = document.createElement('canvas');
-        c.width = 320;
-        c.height = 72;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
-        ctx.fillRect(8, 10, 304, 52);
+      function drawNameTagCanvas(ctx, name, badge, hp = 200) {
+        ctx.clearRect(0, 0, 320, 88);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+        ctx.fillRect(8, 6, 304, 50);
         ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 3.5;
-        ctx.strokeRect(8, 10, 304, 52);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(8, 6, 304, 50);
         ctx.fillStyle = '#fde047';
-        ctx.font = '800 24px Inter, Arial, sans-serif';
+        ctx.font = '800 23px Inter, Arial, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         const txt = (badge ? badge + ' ' : '') + String(name || 'Player').slice(0, 16);
-        ctx.fillText(txt, 160, 36);
+        ctx.fillText(txt, 160, 31);
+        const pct = Math.max(0, Math.min(1, (hp == null ? 200 : hp) / 200));
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.fillRect(36, 62, 248, 16);
+        ctx.fillStyle = pct > 0.5 ? '#4ade80' : (pct > 0.25 ? '#facc15' : '#ef4444');
+        ctx.fillRect(39, 65, Math.round(242 * pct), 10);
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(36, 62, 248, 16);
+      }
+
+      function makeNameTagSprite(name, badge, hp = 200) {
+        const c = document.createElement('canvas');
+        c.width = 320;
+        c.height = 88;
+        const ctx = c.getContext('2d');
+        drawNameTagCanvas(ctx, name, badge, hp);
         const tex = new THREE.CanvasTexture(c);
         const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
         const spr = new THREE.Sprite(mat);
-        spr.scale.set(5.4, 1.22, 1);
+        spr.scale.set(5.4, 1.48, 1);
         spr.renderOrder = 999;
+        spr.userData = { canvas: c, ctx, tex, name, badge, hp };
         return spr;
+      }
+
+      function updateNameTagHp(spr, hp, badge) {
+        if (!spr || !spr.userData || !spr.userData.ctx) return;
+        const nextHp = Math.max(0, Math.min(200, Math.round(hp == null ? 200 : hp)));
+        const nextBadge = badge !== undefined ? badge : spr.userData.badge;
+        if (spr.userData.hp === nextHp && spr.userData.badge === nextBadge) return;
+        spr.userData.hp = nextHp;
+        spr.userData.badge = nextBadge;
+        drawNameTagCanvas(spr.userData.ctx, spr.userData.name, nextBadge, nextHp);
+        spr.userData.tex.needsUpdate = true;
       }
 
       function inferVehicleColorHex(car) {
@@ -14664,7 +15625,10 @@
           swim: !!state.isSwimming,
           vType: isDrv ? (playerCar.vehicleType || 'car') : 'none',
           vName: isDrv ? (playerCar.name || '') : '',
-          vColor: isDrv ? inferVehicleColorHex(playerCar) : 0xdc2626
+          vColor: isDrv ? inferVehicleColorHex(playerCar) : 0xdc2626,
+          weapon: state.weapon || 'fist',
+          hp: Math.round(state.playerHp),
+          healing: !!state.healing
         };
       }
 
@@ -14775,12 +15739,16 @@
         if (!data || !data.id || (mpSocket && data.id === mpSocket.id)) return;
         let rp = remotePlayers.get(data.id);
         const mode = data.mode === 'driving' ? 'driving' : 'onfoot';
-        const vKey = mode === 'driving' ? `drv:${data.vType}:${data.vName}:${data.vColor || 0}` : 'onfoot';
+        const wpKey = data.weapon || 'fist';
+        const vKey = mode === 'driving' ? `drv:${data.vType}:${data.vName}:${data.vColor || 0}` : `onfoot:${wpKey}`;
         if (!rp) {
           const group = new THREE.Group();
           group.rotation.order = 'YXZ';
           const vis = buildRemoteVisual(mode === 'driving' ? data.vType : 'none', data.vName, data.shirtColor, data.vColor);
-          const tag = makeNameTagSprite(data.name || 'Player', data.swim ? '🏊' : vis.badge);
+          if (vis.human && wpKey !== 'fist' && typeof attach3DGunToHuman === 'function') {
+            attach3DGunToHuman(vis.human, wpKey);
+          }
+          const tag = makeNameTagSprite(data.name || 'Player', data.swim ? '🏊' : (wpKey !== 'fist' && mode === 'onfoot' ? '🔫' : vis.badge), data.hp == null ? 200 : data.hp);
           tag.position.set(0, vis.tagY, 0);
           group.add(vis.mesh, tag);
           group.position.set(data.x || 0, data.y || 0, data.z || 0);
@@ -14801,12 +15769,17 @@
           if (rp.vKey !== vKey) {
             rp.group.remove(rp.vis.mesh);
             rp.vis = buildRemoteVisual(mode === 'driving' ? data.vType : 'none', data.vName, rp.shirtColor, data.vColor);
+            if (rp.vis.human && wpKey !== 'fist' && typeof attach3DGunToHuman === 'function') {
+              attach3DGunToHuman(rp.vis.human, wpKey);
+            }
             rp.group.add(rp.vis.mesh);
             rp.group.remove(rp.tag);
-            rp.tag = makeNameTagSprite(rp.name, data.swim ? '🏊' : rp.vis.badge);
+            rp.tag = makeNameTagSprite(rp.name, data.swim ? '🏊' : (wpKey !== 'fist' && mode === 'onfoot' ? '🔫' : rp.vis.badge), data.hp == null ? 200 : data.hp);
             rp.tag.position.set(0, rp.vis.tagY, 0);
             rp.group.add(rp.tag);
             rp.vKey = vKey;
+          } else if (data.hp != null) {
+            updateNameTagHp(rp.tag, data.hp, data.healing ? '✚' : (data.swim ? '🏊' : (wpKey !== 'fist' && mode === 'onfoot' ? '🔫' : rp.vis.badge)));
           }
           Object.assign(rp.target, data);
         }
@@ -14889,6 +15862,63 @@
           }
         });
 
+        mpSocket.on('playerShot', (d) => {
+          if (!d || typeof spawnBulletProjectile !== 'function') return;
+          spawnBulletProjectile(
+            new THREE.Vector3(d.ox || 0, d.oy || 1.5, d.oz || 0),
+            new THREE.Vector3(d.dx || 0, d.dy || 0, d.dz || -1).normalize(),
+            { kind: d.kind || 'ar', speed: d.speed || 155, color: d.color || 0xfde047, damage: 0, isRemote: true }
+          );
+          const me = getPlayerWorldPos();
+          if (Math.hypot((d.ox || 0) - me.x, (d.oz || 0) - me.z) < 120) {
+            audio.playGunshot(d.kind || 'ar');
+          }
+        });
+
+        mpSocket.on('playerDamaged', (d) => {
+          if (!d) return;
+          if (mpSocket && d.targetId === mpSocket.id) {
+            if (typeof applyLocalDamage === 'function') {
+              applyLocalDamage(d.damage || 17, d.attackerName || 'Player', d.hp);
+            }
+          } else {
+            const rp = remotePlayers.get(d.targetId);
+            if (rp) {
+              rp.target.hp = d.hp;
+              updateNameTagHp(rp.tag, d.hp);
+            }
+          }
+        });
+
+        mpSocket.on('playerEliminated', (d) => {
+          if (!d) return;
+          if (mpSocket && d.targetId === mpSocket.id) {
+            if (typeof handleLocalElimination === 'function') {
+              handleLocalElimination(d.attackerName || 'Player');
+            }
+          } else {
+            showToast(`💥 ${d.attackerName || 'Player'} eliminated ${d.targetName || 'Player'}!`);
+          }
+        });
+
+        mpSocket.on('vehicleBlasted', (d) => {
+          if (d && typeof triggerExplosionAt === 'function') {
+            triggerExplosionAt(new THREE.Vector3(d.x || 0, d.y || 1.4, d.z || 0), 10.0, 0, 0, false);
+          }
+        });
+
+        mpSocket.on('playerHealed', (d) => {
+          if (!d) return;
+          const rp = remotePlayers.get(d.id);
+          if (rp) {
+            rp.target.hp = d.hp;
+            updateNameTagHp(rp.tag, d.hp);
+            if (typeof spawnFloatingDamage === 'function') {
+              spawnFloatingDamage(rp.group.position.clone().add(new THREE.Vector3(0, 2.2, 0)), `+${d.amount || 75}`, 'heal');
+            }
+          }
+        });
+
         mpSocket.on('playerLeft', (d) => {
           const rp = remotePlayers.get(d.id);
           if (rp) {
@@ -14938,13 +15968,21 @@
               const sw = Math.sin(rp.phase) * (isSw ? 0.45 : 0.65);
               rp.vis.human.legL.rotation.x = sw;
               rp.vis.human.legR.rotation.x = -sw;
-              rp.vis.human.armL.rotation.x = isSw ? rp.phase : -sw * 0.85;
-              rp.vis.human.armR.rotation.x = isSw ? (rp.phase + Math.PI) : sw * 0.85;
+              if (!t.weapon || t.weapon === 'fist' || isSw) {
+                rp.vis.human.armL.rotation.x = isSw ? rp.phase : -sw * 0.85;
+                rp.vis.human.armR.rotation.x = isSw ? (rp.phase + Math.PI) : sw * 0.85;
+              }
             } else {
               rp.vis.human.legL.rotation.x *= 0.8;
               rp.vis.human.legR.rotation.x *= 0.8;
-              rp.vis.human.armL.rotation.x *= 0.8;
-              rp.vis.human.armR.rotation.x *= 0.8;
+              if (!t.weapon || t.weapon === 'fist') {
+                rp.vis.human.armL.rotation.x *= 0.8;
+                rp.vis.human.armR.rotation.x *= 0.8;
+              }
+            }
+            if (t.weapon && t.weapon !== 'fist' && !isSw) {
+              rp.vis.human.armR.rotation.x = Math.PI * 0.5;
+              rp.vis.human.armL.rotation.x = Math.PI * 0.42;
             }
           } else if (rp.vis.rotor) {
             rp.vis.rotor.rotation.y += dt * 15;
@@ -14958,6 +15996,1129 @@
       window.addEventListener('beforeunload', () => {
         if (mpSocket) mpSocket.disconnect();
       });
+
+
+      /* ================================================================
+         16. WEAPONS, RPG-7, ARMED VEHICLES (CROSSHAIR AIM), 200 HP NPCs,
+             400 HP VEHICLE SMOKE / FIRE / BLAST & FREE FIRE MEDKIT
+      ================================================================ */
+      const WEAPONS = {
+        fist:     { label: '👊 FIST',     name: 'Fist',           damage: 0,   vehDmg: 0,   hsMult: 1.0, rate: 0.35,  speed: 0,   color: 0xffffff, range: 0,   kind: 'fist',     explosive: false },
+        smg:      { label: '🔫 SMG',      name: 'SMG (MP40)',     damage: 17,  vehDmg: 17,  hsMult: 2.0, rate: 0.065, speed: 175, color: 0xfde047, range: 145, kind: 'smg',      explosive: false },
+        ar:       { label: '🔫 AR',       name: 'AR (AK-47)',     damage: 18,  vehDmg: 18,  hsMult: 2.0, rate: 0.090, speed: 200, color: 0xfbbf24, range: 200, kind: 'ar',       explosive: false },
+        marksman: { label: '🎯 MARKSMAN', name: 'Marksman Rifle', damage: 18,  vehDmg: 22,  hsMult: 2.2, rate: 0.160, speed: 250, color: 0x38bdf8, range: 280, kind: 'marksman', explosive: false },
+        sniper:   { label: '🔭 SNIPER',   name: 'Sniper (AWM)',   damage: 18,  vehDmg: 28,  hsMult: 2.5, rate: 0.360, speed: 320, color: 0xf97316, range: 380, kind: 'sniper',   explosive: false },
+        rpg:      { label: '🚀 RPG-7',    name: 'RPG-7 Launcher', damage: 110, vehDmg: 190, hsMult: 1.2, rate: 0.920, speed: 115, color: 0xef4444, range: 280, kind: 'rpg',      explosive: true, blastR: 9.5 }
+      };
+
+      const elBtnWeaponMenu = document.getElementById('btn-weapon-menu');
+      const elWeaponPanel = document.getElementById('weapon-picker-panel');
+      const elCombatRight = document.getElementById('combat-right-controls');
+      const elBtnFire = document.getElementById('btn-fire');
+      const elBtnScope = document.getElementById('btn-scope');
+      const elCrosshair = document.getElementById('combat-crosshair');
+      const elScopeOverlay = document.getElementById('sniper-scope-overlay');
+      const elDamageLayer = document.getElementById('damage-layer');
+      const elDamageVignette = document.getElementById('damage-vignette');
+      const elPlayerHpFill = document.getElementById('player-hp-fill');
+      const elPlayerHpTrail = document.getElementById('player-hp-trail');
+      const elPlayerHpText = document.getElementById('player-hp-text');
+      const elBtnMedkit = document.getElementById('btn-medkit');
+      const elMedkitOverlay = document.getElementById('medkit-overlay');
+      const elMedkitRing = document.getElementById('medkit-ring-circle');
+      const elMedkitTimerTxt = document.getElementById('medkit-timer-txt');
+
+      const bulletsGroup = new THREE.Group();
+      scene.add(bulletsGroup);
+      const activeBullets = [];
+      const activeFx = [];
+      const smokeFirePool = [];
+      let crosshairHitTimer = 0;
+
+      const bulletGeoNormal = new THREE.CylinderGeometry(0.055, 0.055, 1.75, 5);
+      bulletGeoNormal.rotateX(Math.PI / 2);
+      const bulletGeoHeavy = new THREE.CylinderGeometry(0.18, 0.22, 2.8, 6);
+      bulletGeoHeavy.rotateX(Math.PI / 2);
+      const bulletGeoAir = new THREE.CylinderGeometry(0.10, 0.10, 3.0, 5);
+      bulletGeoAir.rotateX(Math.PI / 2);
+      const fxSphereGeo = new THREE.SphereGeometry(1, 7, 5);
+      const puffGeo = new THREE.DodecahedronGeometry(0.55, 0);
+
+      for (let i = 0; i < 64; i++) {
+        const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.72 }));
+        m.visible = false;
+        bulletsGroup.add(m);
+        smokeFirePool.push({ mesh: m, mat: m.material, active: false, vx: 0, vy: 0, vz: 0, life: 0, maxLife: 1.0, startScale: 0.4, endScale: 2.0 });
+      }
+      let smokePoolCursor = 0;
+
+      function spawnSmokeOrFire(pos, type = 'smoke') {
+        const p = smokeFirePool[smokePoolCursor];
+        smokePoolCursor = (smokePoolCursor + 1) % smokeFirePool.length;
+        p.active = true;
+        p.life = 0;
+        p.mesh.visible = true;
+        p.mesh.position.set(pos.x + (Math.random() - 0.5) * 0.7, pos.y + (Math.random() - 0.5) * 0.3, pos.z + (Math.random() - 0.5) * 0.7);
+        if (type === 'fire') {
+          p.mat.color.setHex(Math.random() < 0.45 ? 0xfde047 : 0xf97316);
+          p.mat.opacity = 0.88;
+          p.vx = (Math.random() - 0.5) * 0.8;
+          p.vy = 2.6 + Math.random() * 2.2;
+          p.vz = (Math.random() - 0.5) * 0.8;
+          p.maxLife = 0.42 + Math.random() * 0.25;
+          p.startScale = 0.55;
+          p.endScale = 1.45;
+        } else if (type === 'darksmoke') {
+          p.mat.color.setHex(0x1f2937);
+          p.mat.opacity = 0.76;
+          p.vx = (Math.random() - 0.5) * 1.1;
+          p.vy = 2.8 + Math.random() * 1.8;
+          p.vz = (Math.random() - 0.5) * 1.1;
+          p.maxLife = 1.1 + Math.random() * 0.45;
+          p.startScale = 0.65;
+          p.endScale = 2.6;
+        } else {
+          p.mat.color.setHex(0x94a3b8);
+          p.mat.opacity = 0.58;
+          p.vx = (Math.random() - 0.5) * 0.9;
+          p.vy = 2.1 + Math.random() * 1.4;
+          p.vz = (Math.random() - 0.5) * 0.9;
+          p.maxLife = 0.95 + Math.random() * 0.35;
+          p.startScale = 0.45;
+          p.endScale = 1.9;
+        }
+        p.mesh.scale.setScalar(p.startScale);
+      }
+
+      const healAuraMat = new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+      const healAuraMesh = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.85, 20), healAuraMat);
+      healAuraMesh.rotation.x = -Math.PI / 2;
+      healAuraMesh.visible = false;
+      scene.add(healAuraMesh);
+
+      // Realistic Multi-Part 3D Gun Models (SMG MP40, AR AK-47, Marksman DMR, Sniper AWM, RPG-7!)
+      function build3DGunMesh(weaponKey) {
+        const g = new THREE.Group();
+        const darkMetal = new THREE.MeshLambertMaterial({ color: 0x111827 });
+        const gunMetal = new THREE.MeshLambertMaterial({ color: 0x334155 });
+        const steel = new THREE.MeshLambertMaterial({ color: 0x64748b });
+        const wood = new THREE.MeshLambertMaterial({ color: 0x7c3f16 });
+        const olive = new THREE.MeshLambertMaterial({ color: 0x365314 });
+        const tan = new THREE.MeshLambertMaterial({ color: 0xa16207 });
+        const scopeGlass = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        const redDot = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+
+        if (weaponKey === 'smg') {
+          const upper = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.085, 0.44), darkMetal);
+          const lower = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.055, 0.32), gunMetal); lower.position.set(0, -0.055, 0.04);
+          const shroud = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.22, 8), gunMetal); shroud.rotation.x = Math.PI / 2; shroud.position.set(0, 0.01, -0.28);
+          const supp = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.16, 8), darkMetal); supp.rotation.x = Math.PI / 2; supp.position.set(0, 0.01, -0.45);
+          const mag = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.26, 0.062), darkMetal); mag.position.set(0, -0.17, -0.08); mag.rotation.x = 0.20;
+          const grip = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.14, 0.068), darkMetal); grip.position.set(0, -0.12, 0.13); grip.rotation.x = -0.22;
+          const fgrip = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.11, 6), darkMetal); fgrip.position.set(0, -0.09, -0.22);
+          const stockBar = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.035, 0.24), steel); stockBar.position.set(0, 0.0, 0.32);
+          const stockPad = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.13, 0.035), darkMetal); stockPad.position.set(0, -0.02, 0.44);
+          const holo = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.055, 0.085), darkMetal); holo.position.set(0, 0.072, 0.02);
+          const dot = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, 0.01), redDot); dot.position.set(0, 0.075, -0.024);
+          g.add(upper, lower, shroud, supp, mag, grip, fgrip, stockBar, stockPad, holo, dot);
+        } else if (weaponKey === 'ar') {
+          const receiver = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.11, 0.44), darkMetal);
+          const dustCover = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.045, 0.40, 8), gunMetal); dustCover.rotation.x = Math.PI / 2; dustCover.position.set(0, 0.048, 0.01);
+          const handguard = new THREE.Mesh(new THREE.BoxGeometry(0.086, 0.092, 0.26), wood); handguard.position.set(0, -0.005, -0.32);
+          const gasTube = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.24, 6), gunMetal); gasTube.rotation.x = Math.PI / 2; gasTube.position.set(0, 0.056, -0.32);
+          const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.024, 0.42, 7), steel); barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.015, -0.58);
+          const flashHider = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.024, 0.09, 7), darkMetal); flashHider.rotation.x = Math.PI / 2; flashHider.position.set(0, 0.015, -0.81);
+          const frontSight = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.075, 0.035), darkMetal); frontSight.position.set(0, 0.065, -0.74);
+          const stock = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.135, 0.30), wood); stock.position.set(0, -0.032, 0.35); stock.rotation.x = -0.10;
+          const grip = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.145, 0.072), wood); grip.position.set(0, -0.125, 0.14); grip.rotation.x = -0.26;
+          const magTop = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.14, 0.082), darkMetal); magTop.position.set(0, -0.12, -0.11); magTop.rotation.x = 0.22;
+          const magBot = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.14, 0.078), darkMetal); magBot.position.set(0, -0.24, -0.16); magBot.rotation.x = 0.48;
+          const optic = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.11, 7), darkMetal); optic.rotation.x = Math.PI / 2; optic.position.set(0, 0.105, 0.02);
+          g.add(receiver, dustCover, handguard, gasTube, barrel, flashHider, frontSight, stock, grip, magTop, magBot, optic);
+        } else if (weaponKey === 'marksman') {
+          const body = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.105, 0.56), gunMetal);
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.085, 0.32), darkMetal); rail.position.set(0, 0.01, -0.36);
+          const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.56, 7), steel); barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.02, -0.68);
+          const mBrake = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.048, 0.11), darkMetal); mBrake.position.set(0, 0.02, -0.98);
+          const stock = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.13, 0.34), tan); stock.position.set(0, -0.025, 0.42);
+          const grip = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.14, 0.07), darkMetal); grip.position.set(0, -0.12, 0.18); grip.rotation.x = -0.25;
+          const mag = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.16, 0.10), darkMetal); mag.position.set(0, -0.12, -0.06);
+          const scopeMnt = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.045, 0.16), steel); scopeMnt.position.set(0, 0.078, 0.0);
+          const scope = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.030, 0.28, 8), darkMetal); scope.rotation.x = Math.PI / 2; scope.position.set(0, 0.115, -0.02);
+          const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.015, 8), scopeGlass); lens.rotation.x = Math.PI / 2; lens.position.set(0, 0.115, -0.165);
+          [-0.04, 0.04].forEach(bx => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.22, 5), steel);
+            leg.rotation.x = Math.PI / 2 - 0.18; leg.position.set(bx, -0.055, -0.44);
+            g.add(leg);
+          });
+          g.add(body, rail, barrel, mBrake, stock, grip, mag, scopeMnt, scope, lens);
+        } else if (weaponKey === 'sniper') {
+          const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.098, 0.125, 0.72), olive);
+          const stock = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.145, 0.36), olive); stock.position.set(0, -0.02, 0.50);
+          const cheek = new THREE.Mesh(new THREE.BoxGeometry(0.076, 0.045, 0.18), darkMetal); cheek.position.set(0, 0.065, 0.44);
+          const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.034, 0.80, 8), darkMetal); barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.035, -0.72);
+          const mBrake = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.065, 0.14), steel); mBrake.position.set(0, 0.035, -1.14);
+          const bolt = new THREE.Mesh(new THREE.SphereGeometry(0.024, 6, 6), steel); bolt.position.set(0.085, 0.03, 0.12);
+          const mag = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.13, 0.11), darkMetal); mag.position.set(0, -0.10, -0.04);
+          const grip = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.14, 0.075), darkMetal); grip.position.set(0, -0.12, 0.22); grip.rotation.x = -0.22;
+          const scope = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.038, 0.42, 8), darkMetal); scope.rotation.x = Math.PI / 2; scope.position.set(0, 0.135, -0.06);
+          const scopeRing1 = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.009, 5, 8), steel); scopeRing1.position.set(0, 0.135, 0.04);
+          const scopeRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.009, 5, 8), steel); scopeRing2.position.set(0, 0.135, -0.14);
+          const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.02, 8), scopeGlass); lens.rotation.x = Math.PI / 2; lens.position.set(0, 0.135, -0.275);
+          [-0.045, 0.045].forEach(bx => {
+            const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.26, 5), darkMetal);
+            bp.rotation.x = Math.PI / 2; bp.position.set(bx, -0.055, -0.45);
+            g.add(bp);
+          });
+          g.add(chassis, stock, cheek, barrel, mBrake, bolt, mag, grip, scope, scopeRing1, scopeRing2, lens);
+        } else if (weaponKey === 'rpg') {
+          const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 1.38, 10), gunMetal);
+          tube.rotation.x = Math.PI / 2; tube.position.set(0, 0.06, 0.08);
+          const heatShield = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.54, 10), wood);
+          heatShield.rotation.x = Math.PI / 2; heatShield.position.set(0, 0.06, 0.12);
+          const venturi = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.115, 0.28, 10), darkMetal);
+          venturi.rotation.x = Math.PI / 2; venturi.position.set(0, 0.06, 0.88);
+          const whStem = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.052, 0.24, 8), olive); whStem.rotation.x = Math.PI / 2; whStem.position.set(0, 0.06, -0.68);
+          const whBulb = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.065, 0.22, 10), olive); whBulb.rotation.x = Math.PI / 2; whBulb.position.set(0, 0.06, -0.88);
+          const whNose = new THREE.Mesh(new THREE.ConeGeometry(0.115, 0.34, 10), olive); whNose.rotation.x = -Math.PI / 2; whNose.position.set(0, 0.06, -1.16);
+          const whTip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 0.09, 6), redDot); whTip.rotation.x = Math.PI / 2; whTip.position.set(0, 0.06, -1.36);
+          const gripF = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.16, 0.065), wood); gripF.position.set(0, -0.06, -0.24); gripF.rotation.x = -0.18;
+          const gripR = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.15, 0.062), darkMetal); gripR.position.set(0, -0.06, 0.05); gripR.rotation.x = -0.15;
+          const optSight = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 0.14), darkMetal); optSight.position.set(-0.085, 0.11, -0.18);
+          g.add(tube, heatShield, venturi, whStem, whBulb, whNose, whTip, gripF, gripR, optSight);
+        }
+
+        g.position.set(0, -0.54, -0.04);
+        g.rotation.x = -Math.PI / 2;
+        return g;
+      }
+
+      function attach3DGunToHuman(human, weaponKey) {
+        if (!human || !human.armR) return;
+        if (human.gunMesh) {
+          human.armR.remove(human.gunMesh);
+          human.gunMesh = null;
+        }
+        if (weaponKey && weaponKey !== 'fist') {
+          const gun = build3DGunMesh(weaponKey);
+          human.armR.add(gun);
+          human.gunMesh = gun;
+        }
+      }
+
+      // Armed Military Vehicles (Fighter Jets, Helicopters, Army Tanks, Pinaka Launcher)
+      // Commercial Airliners (vehicleType === 'plane') & Civilian Cars/Bikes/Boats stay UNARMED!
+      function getVehicleWeaponConfig(car) {
+        if (!car || car.destroyed) return null;
+        if (car.vehicleType === 'plane') return null;
+        if (car.vehicleType === 'jet') {
+          return {
+            name: 'Jet Twin Autocannon',
+            kind: 'jet',
+            rate: 0.065,
+            speed: 290,
+            damage: 20,
+            vehDmg: 32,
+            color: 0xfde047,
+            range: 480,
+            explosive: false,
+            muzzles: [new THREE.Vector3(-2.1, 1.4, -6.2), new THREE.Vector3(2.1, 1.4, -6.2)]
+          };
+        }
+        if (car.vehicleType === 'helicopter') {
+          return {
+            name: 'Helicopter Minigun',
+            kind: 'heli',
+            rate: 0.075,
+            speed: 235,
+            damage: 18,
+            vehDmg: 26,
+            color: 0xfbbf24,
+            range: 360,
+            explosive: false,
+            muzzles: [new THREE.Vector3(-1.35, 1.15, -3.5), new THREE.Vector3(1.35, 1.15, -3.5)]
+          };
+        }
+        if (car.vehicleType === 'tank') {
+          return {
+            name: '120mm Tank Cannon',
+            kind: 'tank',
+            rate: 0.55,
+            speed: 175,
+            damage: 95,
+            vehDmg: 175,
+            color: 0xf97316,
+            range: 340,
+            explosive: true,
+            blastR: 8.5,
+            muzzles: [new THREE.Vector3(0, 2.75, -6.4)]
+          };
+        }
+        if ((car.name || '').toLowerCase().includes('pinaka')) {
+          return {
+            name: 'Pinaka 214mm Rocket',
+            kind: 'missile',
+            rate: 0.45,
+            speed: 150,
+            damage: 90,
+            vehDmg: 170,
+            color: 0xef4444,
+            range: 380,
+            explosive: true,
+            blastR: 9.0,
+            muzzles: [new THREE.Vector3(-0.7, 4.1, -2.6), new THREE.Vector3(0.7, 4.1, -2.6)]
+          };
+        }
+        return null;
+      }
+
+      function canCurrentlyFire() {
+        if (!state.started || state.paused || state.mapOpen || state.dead) return false;
+        if (state.mode === 'onfoot') return state.weapon !== 'fist' && !state.isSwimming;
+        if (state.mode === 'driving') return !!getVehicleWeaponConfig(playerCar);
+        return false;
+      }
+
+      function toggleSniperScope(forceVal) {
+        const canScope = state.mode === 'onfoot' && (state.weapon === 'sniper' || state.weapon === 'marksman') && !state.isSwimming;
+        state.scopeActive = canScope ? (typeof forceVal === 'boolean' ? forceVal : !state.scopeActive) : false;
+        if (elScopeOverlay) elScopeOverlay.classList.toggle('show', state.scopeActive);
+        if (elBtnScope) elBtnScope.classList.toggle('active', state.scopeActive);
+      }
+
+      function refreshCombatUI() {
+        const armedNow = canCurrentlyFire();
+        if (elCombatRight) elCombatRight.classList.toggle('show', armedNow);
+        if (elCrosshair) elCrosshair.classList.toggle('show', armedNow);
+        const showScope = state.mode === 'onfoot' && (state.weapon === 'sniper' || state.weapon === 'marksman');
+        if (elBtnScope) elBtnScope.classList.toggle('show', showScope);
+        if (!showScope && state.scopeActive) toggleSniperScope(false);
+        if (!armedNow) state.firing = false;
+        if (elBtnWeaponMenu) {
+          const wp = WEAPONS[state.weapon] || WEAPONS.fist;
+          elBtnWeaponMenu.textContent = wp.label;
+          elBtnWeaponMenu.classList.toggle('armed', state.weapon !== 'fist');
+        }
+        document.querySelectorAll('#weapon-picker-panel .wp-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.weapon === state.weapon);
+        });
+      }
+
+      function equipWeapon(weaponKey) {
+        if (!WEAPONS[weaponKey]) weaponKey = 'fist';
+        state.weapon = weaponKey;
+        state.firing = false;
+        if (weaponKey !== 'sniper' && weaponKey !== 'marksman') toggleSniperScope(false);
+        attach3DGunToHuman(playerChar, weaponKey);
+        if (elWeaponPanel) elWeaponPanel.classList.remove('open');
+        refreshCombatUI();
+        if (weaponKey === 'fist') {
+          showToast('👊 Gun removed — Fist equipped!');
+        } else {
+          const w = WEAPONS[weaponKey];
+          showToast(`${w.label} equipped! (${w.damage} DMG${w.explosive ? ' • EXPLOSIVE' : ''})`);
+        }
+      }
+
+      function updatePlayerHpHUD() {
+        const hp = Math.max(0, Math.min(state.maxPlayerHp, Math.round(state.playerHp)));
+        const pct = (hp / state.maxPlayerHp) * 100;
+        if (elPlayerHpFill) elPlayerHpFill.style.width = `${pct}%`;
+        if (elPlayerHpTrail) elPlayerHpTrail.style.width = `${pct}%`;
+        if (elPlayerHpText) elPlayerHpText.textContent = `${hp} / ${state.maxPlayerHp}`;
+      }
+      updatePlayerHpHUD();
+
+      // Compact Floating 200 HP Bar for Shot Pedestrians & Soldiers
+      function ensureNpcHpBar(npc, rootObj) {
+        if (npc.hpBar) return npc.hpBar;
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 24;
+        const ctx = c.getContext('2d');
+        const tex = new THREE.CanvasTexture(c);
+        const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+        spr.scale.set(1.6, 0.30, 1);
+        spr.position.set(0, 2.25, 0);
+        spr.renderOrder = 998;
+        spr.userData = { ctx, tex };
+        rootObj.add(spr);
+        npc.hpBar = spr;
+        return spr;
+      }
+
+      function updateNpcHpBar(npc, rootObj) {
+        const spr = ensureNpcHpBar(npc, rootObj);
+        const { ctx, tex } = spr.userData;
+        const pct = Math.max(0, Math.min(1, npc.hp / (npc.maxHp || 200)));
+        ctx.clearRect(0, 0, 128, 24);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.fillRect(4, 4, 120, 16);
+        ctx.fillStyle = pct > 0.5 ? '#4ade80' : (pct > 0.25 ? '#facc15' : '#ef4444');
+        ctx.fillRect(6, 6, Math.round(116 * pct), 12);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(4, 4, 120, 16);
+        tex.needsUpdate = true;
+        spr.visible = !npc.dead && npc.hp < (npc.maxHp || 200);
+      }
+
+      function damageNpc(npc, dmg, hitPos, isHs, label = 'Civilian') {
+        if (!npc || npc.dead) return;
+        const rootObj = npc.human ? npc.human.root : (npc.sol ? npc.sol.root : null);
+        if (!rootObj) return;
+        const amount = Math.max(1, Math.round(dmg));
+        npc.hp = Math.max(0, (npc.hp == null ? 200 : npc.hp) - amount);
+        spawnFloatingDamage(hitPos.clone().add(new THREE.Vector3(0, 0.45, 0)), amount, isHs ? 'headshot' : 'normal');
+        updateNpcHpBar(npc, rootObj);
+        if (npc.hp <= 0) {
+          npc.dead = true;
+          npc.respawnTimer = 12.0;
+          rootObj.rotation.z = Math.PI / 2;
+          rootObj.position.y = 0.24;
+          if (npc.hpBar) npc.hpBar.visible = false;
+          state.kills++;
+          showToast(`💀 Eliminated ${label}! (Kills: ${state.kills})`);
+        }
+      }
+
+      // ======== 400 HP VEHICLE DAMAGE, SMOKE (<=200), FIRE (<=100), BLAST (0 HP) & BURNT WRECK ========
+      const charredMat = new THREE.MeshLambertMaterial({ color: 0x111827 });
+
+      function getVehicleEngineWorldPos(veh) {
+        if (!veh || !veh.root) return new THREE.Vector3();
+        const p = veh.root.position;
+        const h = veh.root.rotation.y || 0;
+        const fwdOff = veh.vehicleType === 'plane' ? 2.0 : (veh.vehicleType === 'jet' ? 1.0 : -1.5);
+        return new THREE.Vector3(
+          p.x + Math.sin(h) * fwdOff,
+          p.y + (veh.vehicleType === 'plane' ? 3.5 : (veh.vehicleType === 'bus' ? 2.1 : 1.35)),
+          p.z + Math.cos(h) * fwdOff
+        );
+      }
+
+      function setVehicleCharred(veh, isCharred) {
+        if (!veh || !veh.bodyGroup) return;
+        veh.bodyGroup.traverse(obj => {
+          if (!obj.isMesh) return;
+          if (isCharred) {
+            if (!obj.userData._origMat) obj.userData._origMat = obj.material;
+            obj.material = charredMat;
+          } else if (obj.userData._origMat) {
+            obj.material = obj.userData._origMat;
+          }
+        });
+      }
+
+      function restoreVehicle(veh) {
+        if (!veh) return;
+        veh.hp = 400;
+        veh.maxHp = 400;
+        veh.destroyed = false;
+        veh.burnTimer = 0;
+        veh._warnedSmoke = false;
+        veh._warnedFire = false;
+        setVehicleCharred(veh, false);
+      }
+
+      function triggerExplosionAt(pos, radius = 9.5, playerDmg = 110, vehDmg = 190, fromLocal = true) {
+        spawn3DFx(pos, 0xfef08a, radius * 0.42, 0.28);
+        spawn3DFx(pos.clone().add(new THREE.Vector3(0, 0.9, 0)), 0xf97316, radius * 0.72, 0.44);
+        spawn3DFx(pos.clone().add(new THREE.Vector3(0, 1.8, 0)), 0x1f2937, radius * 0.92, 0.65);
+        for (let k = 0; k < 10; k++) {
+          spawnSmokeOrFire(pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 3, Math.random() * 1.6, (Math.random() - 0.5) * 3)), k < 5 ? 'fire' : 'darksmoke');
+        }
+        audio.playExplosion(1.0);
+
+        if (!fromLocal) return;
+
+        remotePlayers.forEach(rp => {
+          const d = rp.group.position.distanceTo(pos);
+          if (d <= radius) {
+            const falloff = Math.max(0.35, 1 - d / radius);
+            const dmg = Math.round(playerDmg * falloff);
+            spawnFloatingDamage(rp.group.position.clone().add(new THREE.Vector3(0, 1.8, 0)), dmg, 'headshot');
+            triggerCrosshairHit();
+            if (mpSocket && mpSocket.connected) {
+              mpSocket.emit('hit', { targetId: rp.id, damage: dmg, headshot: false, x: pos.x, y: pos.y, z: pos.z });
+            }
+          }
+        });
+
+        for (let i = 0; i < walkingPedestrians.length; i++) {
+          const wp = walkingPedestrians[i];
+          if (wp.dead) continue;
+          const d = wp.human.root.position.distanceTo(pos);
+          if (d <= radius) {
+            damageNpc(wp, Math.round(playerDmg * Math.max(0.4, 1 - d / radius)), wp.human.root.position, false, 'Civilian');
+          }
+        }
+        for (let i = 0; i < animatedSoldiers.length; i++) {
+          const s = animatedSoldiers[i];
+          if (s.dead) continue;
+          const d = s.sol.root.position.distanceTo(pos);
+          if (d <= radius) {
+            damageNpc(s, Math.round(playerDmg * Math.max(0.4, 1 - d / radius)), s.sol.root.position, false, 'Soldier');
+          }
+        }
+
+        for (let i = 0; i < parkedVehicles.length; i++) {
+          const pk = parkedVehicles[i];
+          if (!pk.vehicle || pk.vehicle.destroyed) continue;
+          const d = pk.vehicle.root.position.distanceTo(pos);
+          if (d <= radius + 2.5) {
+            damageVehicle(pk.vehicle, Math.round(vehDmg * Math.max(0.35, 1 - d / (radius + 2.5))), false);
+          }
+        }
+        for (let i = 0; i < trafficCars.length; i++) {
+          const tc = trafficCars[i];
+          if (!tc.vehicle || tc.vehicle.destroyed) continue;
+          const d = tc.vehicle.root.position.distanceTo(pos);
+          if (d <= radius + 2.5) {
+            damageVehicle(tc.vehicle, Math.round(vehDmg * Math.max(0.35, 1 - d / (radius + 2.5))), false);
+          }
+        }
+
+        const myPos = getPlayerWorldPos();
+        const myDist = myPos.distanceTo(pos);
+        if (myDist <= radius * 0.72) {
+          const selfDmg = Math.round(70 * Math.max(0.3, 1 - myDist / (radius * 0.72)));
+          applyLocalDamage(selfDmg, 'Explosion');
+        }
+      }
+
+      function blastVehicle(veh, wasPlayerInside = false) {
+        if (!veh || veh.destroyed) return;
+        veh.hp = 0;
+        veh.destroyed = true;
+        veh.burnTimer = 22.0;
+        setVehicleCharred(veh, true);
+
+        const blastPos = veh.root.position.clone().add(new THREE.Vector3(0, 1.4, 0));
+
+        if (wasPlayerInside && playerCar === veh && state.mode === 'driving') {
+          state.health = 0;
+          updateHealthHUD();
+          state.altitude = Math.min(state.altitude, getAircraftSurfaceY(veh.root.position.x, veh.root.position.z, state.altitude));
+          exitCurrentVehicle();
+          applyLocalDamage(150, `${veh.name || 'Vehicle'} Blast`);
+          showToast('💥 VEHICLE BLASTED! You took 150 blast damage!');
+        } else {
+          showToast(`💥 ${veh.name || 'Vehicle'} BLASTED!`);
+        }
+
+        triggerExplosionAt(blastPos, 10.5, 95, 120, true);
+        if (mpSocket && mpSocket.connected) {
+          mpSocket.emit('vehicleBlast', { x: blastPos.x, y: blastPos.y, z: blastPos.z });
+        }
+      }
+
+      function damageVehicle(veh, dmg, isPlayerVeh = false, showPopupPos = null) {
+        if (!veh || veh.destroyed) return;
+        if (veh.hp == null) { veh.hp = 400; veh.maxHp = 400; }
+        const amount = Math.max(1, Math.round(dmg));
+        veh.hp = Math.max(0, veh.hp - amount);
+
+        if (showPopupPos) {
+          spawnFloatingDamage(showPopupPos.clone().add(new THREE.Vector3(0, 0.6, 0)), amount, amount >= 80 ? 'headshot' : 'normal');
+        }
+        if (isPlayerVeh || veh === playerCar) {
+          state.health = veh.hp;
+          updateHealthHUD();
+          if (veh.hp <= 200 && veh.hp > 100 && !veh._warnedSmoke) {
+            veh._warnedSmoke = true;
+            showToast('💨 Engine Smoking! (Vehicle HP ≤ 200/400)');
+          } else if (veh.hp <= 100 && veh.hp > 0 && !veh._warnedFire) {
+            veh._warnedFire = true;
+            showToast('🔥 ENGINE ON FIRE! Exit before BLAST! (HP ≤ 100/400)');
+          }
+        }
+        if (veh.hp <= 0) {
+          blastVehicle(veh, veh === playerCar && state.mode === 'driving');
+        }
+      }
+
+      function spawnFloatingDamage(worldPos, text, type = 'normal') {
+        if (!elDamageLayer) return;
+        const proj = worldPos.clone().project(camera);
+        if (proj.z > 1) return;
+        const sx = (proj.x * 0.5 + 0.5) * window.innerWidth + (Math.random() - 0.5) * 26;
+        const sy = (-proj.y * 0.5 + 0.5) * window.innerHeight + (Math.random() - 0.5) * 14;
+        const el = document.createElement('div');
+        el.className = 'dmg-popup' + (type === 'headshot' ? ' headshot' : (type === 'heal' ? ' heal' : ''));
+        el.textContent = String(text);
+        el.style.left = `${sx}px`;
+        el.style.top = `${sy}px`;
+        elDamageLayer.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
+      }
+
+      function spawn3DFx(pos, colorHex, maxScale = 0.85, duration = 0.16) {
+        const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.92 });
+        const m = new THREE.Mesh(fxSphereGeo, mat);
+        m.position.copy(pos);
+        m.scale.setScalar(0.18);
+        bulletsGroup.add(m);
+        activeFx.push({ mesh: m, mat, elapsed: 0, duration, maxScale });
+      }
+
+      function spawnBulletProjectile(origin, dir, opts) {
+        const isRocket = opts.kind === 'rpg' || opts.kind === 'missile';
+        const isHeavy = opts.kind === 'tank' || isRocket;
+        const isAir = opts.kind === 'jet' || opts.kind === 'heli';
+        const geo = isHeavy ? bulletGeoHeavy : (isAir ? bulletGeoAir : bulletGeoNormal);
+        const mat = new THREE.MeshBasicMaterial({ color: opts.color || 0xfde047 });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(origin);
+        mesh.lookAt(origin.clone().add(dir));
+        bulletsGroup.add(mesh);
+
+        spawn3DFx(origin, isHeavy ? 0xf97316 : 0xfef08a, isHeavy ? 1.85 : (isAir ? 0.9 : 0.42), isHeavy ? 0.16 : 0.08);
+
+        activeBullets.push({
+          mesh,
+          mat,
+          pos: origin.clone(),
+          dir: dir.clone().normalize(),
+          speed: opts.speed || 190,
+          traveled: 0,
+          maxRange: opts.range || 240,
+          damage: opts.damage || 17,
+          vehDmg: opts.vehDmg || opts.damage || 18,
+          hsMult: opts.hsMult || 2.0,
+          explosive: !!opts.explosive,
+          blastR: opts.blastR || 9.0,
+          kind: opts.kind || 'ar',
+          isRemote: !!opts.isRemote,
+          trailTimer: 0
+        });
+      }
+
+      // Computes exact 3D world aim point directly under CENTER CROSSHAIR (Works for On-Foot AND Fighter Jet/Heli/Tank!)
+      function getCrosshairAimPoint(maxDist = 260) {
+        const camPos = camera.position.clone();
+        const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
+        let bestT = maxDist;
+
+        if (forward.y < -0.015) {
+          const tGround = (0.6 - camPos.y) / forward.y;
+          if (tGround > 8 && tGround < bestT) bestT = tGround;
+        }
+
+        remotePlayers.forEach(rp => {
+          const target = rp.group.position.clone().add(new THREE.Vector3(0, 1.15, 0));
+          const toT = target.clone().sub(camPos);
+          const proj = toT.dot(forward);
+          if (proj > 4 && proj < bestT) {
+            const perpSq = toT.lengthSq() - proj * proj;
+            if (perpSq < 2.2) bestT = proj;
+          }
+        });
+
+        return { forward, aimPoint: camPos.addScaledVector(forward, bestT) };
+      }
+
+      function tryFireNow() {
+        if (!canCurrentlyFire() || state.fireCooldown > 0) return;
+        if (state.healing) cancelMedkitHeal('Fired weapon — Medkit cancelled!');
+
+        if (state.mode === 'onfoot') {
+          const wp = WEAPONS[state.weapon];
+          if (!wp || wp.damage <= 0) return;
+          state.fireCooldown = wp.rate;
+          state.recoilKick = wp.explosive ? 0.24 : (wp.kind === 'sniper' ? 0.20 : 0.085);
+
+          playerChar.yaw = state.camYaw;
+          playerChar.root.rotation.y = playerChar.yaw;
+
+          const p = playerChar.root.position;
+          const sinY = Math.sin(playerChar.yaw);
+          const cosY = Math.cos(playerChar.yaw);
+          const rightX = cosY;
+          const rightZ = -sinY;
+          const muzzleOrigin = new THREE.Vector3(
+            p.x + rightX * 0.34 - sinY * 1.02,
+            p.y + 1.42,
+            p.z + rightZ * 0.34 - cosY * 1.02
+          );
+          const { aimPoint } = getCrosshairAimPoint(wp.range || 240);
+          const dir = aimPoint.sub(muzzleOrigin).normalize();
+
+          spawnBulletProjectile(muzzleOrigin, dir, {
+            kind: wp.kind,
+            speed: wp.speed,
+            color: wp.color,
+            damage: wp.damage,
+            vehDmg: wp.vehDmg,
+            hsMult: wp.hsMult,
+            range: wp.range,
+            explosive: wp.explosive,
+            blastR: wp.blastR || 9.0,
+            isRemote: false
+          });
+          audio.playGunshot(wp.kind === 'rpg' ? 'missile' : wp.kind);
+
+          if (mpSocket && mpSocket.connected) {
+            mpSocket.emit('shoot', {
+              ox: muzzleOrigin.x, oy: muzzleOrigin.y, oz: muzzleOrigin.z,
+              dx: dir.x, dy: dir.y, dz: dir.z,
+              kind: wp.kind, speed: wp.speed, color: wp.color
+            });
+          }
+          return;
+        }
+
+        // ARMED VEHICLES (Fighter Jet, Helicopter, Tank, Pinaka) — FIRE DIRECTLY AT CENTER CROSSHAIR!
+        const vCfg = getVehicleWeaponConfig(playerCar);
+        if (!vCfg) return;
+        state.fireCooldown = vCfg.rate;
+
+        playerCar.root.updateMatrixWorld(true);
+        const quat = new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(state.pitch || 0, state.heading || 0, state.roll || 0, 'YXZ')
+        );
+        const originBase = playerCar.root.position;
+        const { aimPoint } = getCrosshairAimPoint(vCfg.range || 380);
+
+        vCfg.muzzles.forEach(off => {
+          const worldOff = off.clone().applyQuaternion(quat);
+          const muzzlePos = originBase.clone().add(worldOff);
+          const aimDir = aimPoint.clone().sub(muzzlePos).normalize();
+          spawnBulletProjectile(muzzlePos, aimDir, {
+            kind: vCfg.kind,
+            speed: vCfg.speed,
+            color: vCfg.color,
+            damage: vCfg.damage,
+            vehDmg: vCfg.vehDmg,
+            hsMult: 1.5,
+            range: vCfg.range,
+            explosive: vCfg.explosive,
+            blastR: vCfg.blastR || 8.5,
+            isRemote: false
+          });
+          if (mpSocket && mpSocket.connected) {
+            mpSocket.emit('shoot', {
+              ox: muzzlePos.x, oy: muzzlePos.y, oz: muzzlePos.z,
+              dx: aimDir.x, dy: aimDir.y, dz: aimDir.z,
+              kind: vCfg.kind, speed: vCfg.speed, color: vCfg.color
+            });
+          }
+        });
+        audio.playGunshot(vCfg.kind);
+      }
+
+      function startMedkitHeal() {
+        if (!state.started || state.paused || state.dead) return;
+        if (state.mode !== 'onfoot') {
+          showToast('Exit vehicle to use Medkit!');
+          return;
+        }
+        if (state.healing) return;
+        if (state.playerHp >= state.maxPlayerHp) {
+          showToast('✚ HP is already full (200 / 200)!');
+          return;
+        }
+        state.healing = true;
+        state.healElapsed = 0;
+        state.firing = false;
+        if (elBtnMedkit) elBtnMedkit.classList.add('healing');
+        if (elMedkitOverlay) elMedkitOverlay.classList.add('show');
+        healAuraMesh.visible = true;
+        showToast('✚ Using Medkit… Stay still for 3.5s!');
+      }
+
+      function cancelMedkitHeal(msg) {
+        if (!state.healing) return;
+        state.healing = false;
+        state.healElapsed = 0;
+        if (elBtnMedkit) elBtnMedkit.classList.remove('healing');
+        if (elMedkitOverlay) elMedkitOverlay.classList.remove('show');
+        healAuraMesh.visible = false;
+        if (msg) showToast(msg);
+      }
+
+      function applyLocalDamage(dmg, attackerName, serverHp) {
+        if (state.dead) return;
+        const amount = Math.max(1, Math.round(dmg || 17));
+        state.playerHp = serverHp != null ? Math.max(0, serverHp) : Math.max(0, state.playerHp - amount);
+        updatePlayerHpHUD();
+        if (elDamageVignette) {
+          elDamageVignette.classList.add('flash');
+          setTimeout(() => elDamageVignette.classList.remove('flash'), 220);
+        }
+        audio.playHitMarker(false);
+        showToast(`💥 Hit by ${attackerName} (-${amount} HP)`);
+        if (state.playerHp <= 0) {
+          handleLocalElimination(attackerName);
+        }
+      }
+
+      function handleLocalElimination(attackerName) {
+        if (state.dead) return;
+        state.dead = true;
+        state.firing = false;
+        cancelMedkitHeal();
+        if (state.scopeActive) toggleSniperScope(false);
+        showToast(`💀 Eliminated by ${attackerName}! Respawning at Mansion…`);
+        setTimeout(() => {
+          if (state.mode === 'driving') {
+            state.altitude = 0;
+            exitCurrentVehicle();
+          }
+          if (playerChar) {
+            playerChar.root.position.set(-281, 0, 246);
+            playerChar.yaw = -Math.PI / 2;
+            playerChar.root.rotation.y = playerChar.yaw;
+          }
+          state.playerHp = state.maxPlayerHp;
+          state.dead = false;
+          updatePlayerHpHUD();
+          showToast("🏠 Respawned with 200 HP at Dwivedi's Royal Mansion!");
+        }, 2200);
+      }
+
+      function triggerCrosshairHit() {
+        crosshairHitTimer = 0.14;
+        if (elCrosshair) elCrosshair.classList.add('hit');
+      }
+
+      let smokeTickTimer = 0;
+      function updateVehicleDamageEffects(dt) {
+        smokeTickTimer += dt;
+        const emitNow = smokeTickTimer >= 0.16;
+        if (emitNow) smokeTickTimer = 0;
+
+        const pPos = getPlayerWorldPos();
+        function tickOneVeh(v) {
+          if (!v || !v.root) return;
+          if (v.destroyed) {
+            v.burnTimer = (v.burnTimer || 0) - dt;
+            if (v.burnTimer <= 0) {
+              restoreVehicle(v);
+              return;
+            }
+            if (emitNow && v.root.position.distanceToSquared(pPos) < 26000) {
+              const ep = getVehicleEngineWorldPos(v);
+              spawnSmokeOrFire(ep, 'fire');
+              spawnSmokeOrFire(ep.clone().add(new THREE.Vector3(0, 0.5, 0)), 'darksmoke');
+            }
+            return;
+          }
+          if (v.hp != null && v.hp <= 200 && emitNow && v.root.position.distanceToSquared(pPos) < 22000) {
+            const ep = getVehicleEngineWorldPos(v);
+            if (v.hp <= 100) {
+              spawnSmokeOrFire(ep, 'fire');
+              spawnSmokeOrFire(ep.clone().add(new THREE.Vector3(0, 0.4, 0)), 'darksmoke');
+            } else {
+              spawnSmokeOrFire(ep, 'smoke');
+            }
+          }
+        }
+
+        if (playerCar) tickOneVeh(playerCar);
+        for (let i = 0; i < parkedVehicles.length; i++) tickOneVeh(parkedVehicles[i].vehicle);
+        for (let i = 0; i < trafficCars.length; i++) tickOneVeh(trafficCars[i].vehicle);
+      }
+
+      function updateCombat(dt, elapsed) {
+        if (state.fireCooldown > 0) state.fireCooldown = Math.max(0, state.fireCooldown - dt);
+        if (state.recoilKick > 0) state.recoilKick = Math.max(0, state.recoilKick - dt * 1.4);
+        if (crosshairHitTimer > 0) {
+          crosshairHitTimer -= dt;
+          if (crosshairHitTimer <= 0 && elCrosshair) elCrosshair.classList.remove('hit');
+        }
+
+        if (state.firing && canCurrentlyFire() && state.fireCooldown <= 0) {
+          tryFireNow();
+        }
+
+        updateVehicleDamageEffects(dt);
+
+        for (let i = 0; i < smokeFirePool.length; i++) {
+          const sp = smokeFirePool[i];
+          if (!sp.active) continue;
+          sp.life += dt;
+          if (sp.life >= sp.maxLife) {
+            sp.active = false;
+            sp.mesh.visible = false;
+          } else {
+            const t = sp.life / sp.maxLife;
+            sp.mesh.position.x += sp.vx * dt;
+            sp.mesh.position.y += sp.vy * dt;
+            sp.mesh.position.z += sp.vz * dt;
+            sp.mesh.scale.setScalar(sp.startScale + (sp.endScale - sp.startScale) * t);
+            sp.mat.opacity = (1 - t) * 0.78;
+          }
+        }
+
+        if (state.healing) {
+          if (state.mode !== 'onfoot' || state.speed > 4.2 || state.isSwimming) {
+            cancelMedkitHeal('Moved fast — Medkit cancelled!');
+          } else {
+            state.healElapsed += dt;
+            const prog = Math.min(1, state.healElapsed / state.healDuration);
+            const rem = Math.max(0, state.healDuration - state.healElapsed).toFixed(1);
+            if (elMedkitRing) elMedkitRing.style.strokeDashoffset = String((94.25 * (1 - prog)).toFixed(2));
+            if (elMedkitTimerTxt) elMedkitTimerTxt.textContent = `HEALING… ${rem}s`;
+            if (playerChar) {
+              const p = playerChar.root.position;
+              healAuraMesh.position.set(p.x, p.y + 0.15 + ((elapsed * 1.4) % 1.4), p.z);
+              healAuraMesh.rotation.z = elapsed * 3.0;
+            }
+            if (state.healElapsed >= state.healDuration) {
+              const healAmt = Math.min(75, state.maxPlayerHp - state.playerHp);
+              state.playerHp = Math.min(state.maxPlayerHp, state.playerHp + 75);
+              cancelMedkitHeal();
+              updatePlayerHpHUD();
+              audio.playHealDone();
+              if (playerChar) {
+                spawnFloatingDamage(playerChar.root.position.clone().add(new THREE.Vector3(0, 2.1, 0)), `+${Math.round(healAmt)} HP`, 'heal');
+              }
+              showToast(`✚ Healed +${Math.round(healAmt)} HP! (${Math.round(state.playerHp)} / 200)`);
+              if (mpSocket && mpSocket.connected) {
+                mpSocket.emit('heal', { amount: Math.round(healAmt) });
+              }
+            }
+          }
+        }
+
+        for (let i = activeBullets.length - 1; i >= 0; i--) {
+          const b = activeBullets[i];
+          const step = b.speed * dt;
+          b.pos.addScaledVector(b.dir, step);
+          b.mesh.position.copy(b.pos);
+          b.traveled += step;
+
+          if (b.kind === 'rpg' || b.kind === 'missile') {
+            b.trailTimer += dt;
+            if (b.trailTimer >= 0.03) {
+              b.trailTimer = 0;
+              spawnSmokeOrFire(b.pos, Math.random() < 0.45 ? 'fire' : 'smoke');
+            }
+          }
+
+          let remove = false;
+
+          if (b.traveled >= b.maxRange || b.pos.y <= 0.10) {
+            if (b.pos.y <= 0.10) {
+              if (b.explosive) {
+                triggerExplosionAt(b.pos, b.blastR, b.damage, b.vehDmg, !b.isRemote);
+              } else {
+                spawn3DFx(b.pos, 0xfde047, 0.55, 0.13);
+              }
+            }
+            remove = true;
+          }
+
+          if (!remove && !b.isRemote) {
+            // 1. Hit Detection vs Remote Online Friends
+            remotePlayers.forEach(rp => {
+              if (remove) return;
+              const tp = rp.group.position;
+              const isInVeh = rp.target && rp.target.mode === 'driving';
+              const hitRad = b.explosive ? 3.2 : (isInVeh ? 2.9 : 1.15);
+              const centerY = isInVeh ? (tp.y + 1.4) : (tp.y + 1.0);
+              const d = Math.hypot(b.pos.x - tp.x, b.pos.y - centerY, b.pos.z - tp.z);
+              if (d <= hitRad) {
+                if (b.explosive) {
+                  triggerExplosionAt(b.pos, b.blastR, b.damage, b.vehDmg, true);
+                } else {
+                  const isHs = !isInVeh && b.pos.y > tp.y + 1.42;
+                  const finalDmg = isHs ? Math.round(b.damage * b.hsMult) : b.damage;
+                  spawn3DFx(b.pos, 0xef4444, 0.65, 0.15);
+                  spawnFloatingDamage(b.pos.clone().add(new THREE.Vector3(0, 0.5, 0)), finalDmg, isHs ? 'headshot' : 'normal');
+                  triggerCrosshairHit();
+                  audio.playHitMarker(isHs);
+                  if (mpSocket && mpSocket.connected) {
+                    mpSocket.emit('hit', {
+                      targetId: rp.id,
+                      damage: finalDmg,
+                      headshot: isHs,
+                      x: b.pos.x, y: b.pos.y, z: b.pos.z
+                    });
+                  }
+                }
+                remove = true;
+              }
+            });
+
+            // 2. Hit Detection vs 200 HP Pedestrians (Killable!)
+            if (!remove) {
+              for (let j = 0; j < walkingPedestrians.length; j++) {
+                const wp = walkingPedestrians[j];
+                if (wp.dead) continue;
+                const tp = wp.human.root.position;
+                if (Math.abs(b.pos.x - tp.x) > 2.4 || Math.abs(b.pos.z - tp.z) > 2.4) continue;
+                const d = Math.hypot(b.pos.x - tp.x, b.pos.y - (tp.y + 1.0), b.pos.z - tp.z);
+                if (d <= (b.explosive ? 2.2 : 1.05)) {
+                  if (b.explosive) {
+                    triggerExplosionAt(b.pos, b.blastR, b.damage, b.vehDmg, true);
+                  } else {
+                    const isHs = b.pos.y > tp.y + 1.42;
+                    const finalDmg = isHs ? Math.round(b.damage * b.hsMult) : b.damage;
+                    spawn3DFx(b.pos, 0xef4444, 0.55, 0.14);
+                    damageNpc(wp, finalDmg, b.pos, isHs, 'Civilian');
+                    triggerCrosshairHit();
+                    audio.playHitMarker(isHs);
+                  }
+                  remove = true;
+                  break;
+                }
+              }
+            }
+
+            // 3. Hit Detection vs 200 HP Army Soldiers (Killable!)
+            if (!remove) {
+              for (let j = 0; j < animatedSoldiers.length; j++) {
+                const s = animatedSoldiers[j];
+                if (s.dead) continue;
+                const tp = s.sol.root.position;
+                if (Math.abs(b.pos.x - tp.x) > 2.4 || Math.abs(b.pos.z - tp.z) > 2.4) continue;
+                const d = Math.hypot(b.pos.x - tp.x, b.pos.y - (tp.y + 1.0), b.pos.z - tp.z);
+                if (d <= (b.explosive ? 2.2 : 1.05)) {
+                  if (b.explosive) {
+                    triggerExplosionAt(b.pos, b.blastR, b.damage, b.vehDmg, true);
+                  } else {
+                    const isHs = b.pos.y > tp.y + 1.42;
+                    const finalDmg = isHs ? Math.round(b.damage * b.hsMult) : b.damage;
+                    spawn3DFx(b.pos, 0xef4444, 0.55, 0.14);
+                    damageNpc(s, finalDmg, b.pos, isHs, 'Soldier');
+                    triggerCrosshairHit();
+                    audio.playHitMarker(isHs);
+                  }
+                  remove = true;
+                  break;
+                }
+              }
+            }
+
+            // 4. Hit Detection vs 400 HP Parked Vehicles (Shoot to Smoke -> Fire -> BLAST!)
+            if (!remove) {
+              for (let j = 0; j < parkedVehicles.length; j++) {
+                const pk = parkedVehicles[j];
+                if (!pk.vehicle || !pk.vehicle.root || pk.vehicle.destroyed) continue;
+                const vp = pk.vehicle.root.position;
+                const vType = pk.vehicle.vehicleType;
+                const hitR = vType === 'plane' ? 7.5 : (vType === 'jet' || vType === 'helicopter' ? 4.2 : (vType === 'bus' || vType === 'tank' ? 3.5 : (vType === 'bike' ? 1.4 : 2.5)));
+                if (Math.abs(b.pos.x - vp.x) > hitR + 1.5 || Math.abs(b.pos.z - vp.z) > hitR + 1.5) continue;
+                const d = Math.hypot(b.pos.x - vp.x, b.pos.y - (vp.y + 1.5), b.pos.z - vp.z);
+                if (d <= hitR) {
+                  if (b.explosive) {
+                    triggerExplosionAt(b.pos, b.blastR, b.damage, b.vehDmg, true);
+                  } else {
+                    spawn3DFx(b.pos, 0xfbbf24, 0.65, 0.14);
+                    damageVehicle(pk.vehicle, b.vehDmg, false, b.pos);
+                    triggerCrosshairHit();
+                    audio.playHitMarker(false);
+                  }
+                  remove = true;
+                  break;
+                }
+              }
+            }
+
+            // 5. Hit Detection vs 400 HP Traffic Vehicles (Shoot to Smoke -> Fire -> BLAST!)
+            if (!remove) {
+              for (let j = 0; j < trafficCars.length; j++) {
+                const tc = trafficCars[j];
+                if (!tc.vehicle || !tc.vehicle.root || tc.vehicle.destroyed) continue;
+                const vp = tc.vehicle.root.position;
+                const hitR = tc.vehicle.vehicleType === 'bike' ? 1.4 : 2.5;
+                if (Math.abs(b.pos.x - vp.x) > hitR + 1.2 || Math.abs(b.pos.z - vp.z) > hitR + 1.2) continue;
+                const d = Math.hypot(b.pos.x - vp.x, b.pos.y - (vp.y + 1.3), b.pos.z - vp.z);
+                if (d <= hitR) {
+                  if (b.explosive) {
+                    triggerExplosionAt(b.pos, b.blastR, b.damage, b.vehDmg, true);
+                  } else {
+                    spawn3DFx(b.pos, 0xfbbf24, 0.65, 0.14);
+                    damageVehicle(tc.vehicle, b.vehDmg, false, b.pos);
+                    triggerCrosshairHit();
+                    audio.playHitMarker(false);
+                  }
+                  remove = true;
+                  break;
+                }
+              }
+            }
+          }
+
+          if (remove) {
+            bulletsGroup.remove(b.mesh);
+            b.mat.dispose();
+            activeBullets.splice(i, 1);
+          }
+        }
+
+        for (let i = activeFx.length - 1; i >= 0; i--) {
+          const fx = activeFx[i];
+          fx.elapsed += dt;
+          const p = fx.elapsed / fx.duration;
+          if (p >= 1) {
+            bulletsGroup.remove(fx.mesh);
+            fx.mat.dispose();
+            activeFx.splice(i, 1);
+          } else {
+            const sc = 0.2 + p * fx.maxScale;
+            fx.mesh.scale.setScalar(sc);
+            fx.mat.opacity = 1 - p;
+          }
+        }
+      }
+
+      if (elBtnWeaponMenu && elWeaponPanel) {
+        elBtnWeaponMenu.addEventListener('click', e => {
+          e.stopPropagation();
+          audio.init();
+          elWeaponPanel.classList.toggle('open');
+        });
+        document.querySelectorAll('#weapon-picker-panel .wp-item').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            audio.init();
+            equipWeapon(btn.dataset.weapon);
+          });
+        });
+        window.addEventListener('click', e => {
+          if (elWeaponPanel.classList.contains('open') && !elWeaponPanel.contains(e.target) && e.target !== elBtnWeaponMenu) {
+            elWeaponPanel.classList.remove('open');
+          }
+        });
+      }
+
+      if (elBtnFire) {
+        elBtnFire.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          audio.init();
+          state.firing = true;
+          elBtnFire.classList.add('firing');
+          tryFireNow();
+        });
+        const stopBtnFire = () => {
+          state.firing = false;
+          elBtnFire.classList.remove('firing');
+        };
+        elBtnFire.addEventListener('pointerup', stopBtnFire);
+        elBtnFire.addEventListener('pointercancel', stopBtnFire);
+        elBtnFire.addEventListener('pointerleave', stopBtnFire);
+      }
+
+      if (elBtnScope) {
+        elBtnScope.addEventListener('click', e => {
+          e.stopPropagation();
+          audio.init();
+          toggleSniperScope();
+        });
+      }
+
+      if (elBtnMedkit) {
+        elBtnMedkit.addEventListener('click', e => {
+          e.stopPropagation();
+          audio.init();
+          startMedkitHeal();
+        });
+      }
+
+      refreshCombatUI();
 
       window.onload = function () {
         requestAnimationFrame(animate);
